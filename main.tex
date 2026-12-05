@@ -1,0 +1,1099 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Pp}{\mathbb P}
+\setlength{\emergencystretch}{2.5em}
+% notation of this paper
+\newcommand{\HH}{\mathbb H}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\sep}{\mathbf d}
+\newcommand{\vol}{\mathrm{vol}}
+\newcommand{\Leb}{\mathrm{Leb}}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\artanh}{artanh}
+\numberwithin{equation}{section}
+
+\begin{document}
+
+\title[The neighbours of a typical ideal Poisson--Voronoi vertex]{The neighbours of a typical vertex of the ideal
+Poisson--Voronoi tessellation}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,
+The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 2026}
+\subjclass[2020]{60D05, 60G55, 52A55}
+\keywords{ideal Poisson--Voronoi tessellation, hyperbolic space, Palm distribution, typical vertex, edge length,
+corona}
+
+\begin{abstract}
+D'Achille, Curien, Enriquez, Lyons and \"Unel asked for the joint distribution of the neighbouring vertices of a
+typical vertex of the ideal Poisson--Voronoi tessellation of hyperbolic space $\HH^d$. We answer this in every
+dimension $d\ge2$. By their Proposition~4.4, the common separation $R$ of a typical vertex from its $d+1$ ideal nuclei
+has the $\mathrm{Gamma}(d+1)$ law. We show that $R$ is independent of the directions of these nuclei, whose law is the
+uniform law on the sphere biased by the volume of the simplex they span, and that the other nuclei form a Poisson
+process beyond $R$. Given the directions, the $d+1$ edges point along the outer
+facet normals of this simplex. Their lengths have an explicit joint survival function, an integral over the sphere
+raised to the power $-(d+1)$. In the plane the three lengths are conditionally independent given $R$ and the
+directions, and the survival function has a closed form. In dimension three the facet support $c$ satisfies
+$(1-c)/2\sim\mathrm{Beta}(3,5)$, and one edge has survival function $[1+q^2(e^{2t}-1)]^{-4}$ given $q=(1-c)/2$. For
+$d\ge3$ the lengths are not conditionally independent. In every dimension, the length of an edge equals
+$\artanh c+\artanh c'$, where $c$ and $c'$ are the supports of its shared facet at its two ends. This gives a
+one-dimensional integral for the mean typical edge length, which D'Achille and Th\"ale computed in closed form.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $\cV^{(\lambda)}_d$ be the Voronoi tessellation of a Poisson process of intensity $\lambda$ on the hyperbolic space
+$\HH^d$, $d\ge2$. D'Achille, Curien, Enriquez, Lyons and \"Unel~\cite[Theorem~1.1]{DCELU} proved that it converges in
+law, as $\lambda\to0$, to a random tessellation $\cV_d$, the \emph{ideal Poisson--Voronoi tessellation} (IPVT). They
+described $\cV_d$ through a Poisson process of \emph{ideal nuclei} on the corona, the product of the ideal boundary of
+$\HH^d$ with the half-line~\cite[Theorems~1.2 and~3.2]{DCELU}. Almost surely $\cV_d$ is a normal tessellation: every
+vertex lies in exactly $d+1$ cells~\cite[Proposition~3.7]{DCELU}. In the plane the union of
+the cell boundaries is a $3$-regular tree~\cite[Section~1, after Theorem~1.3]{DCELU}. In their list of future directions they asked the
+following~\cite[Question~7.3]{DCELU}:
+\begin{quote}
+What is the joint distribution of the neighboring vertices of a typical vertex?
+\end{quote}
+We answer this question in every dimension. Theorem~\ref{thm:main} gives the joint law of the nuclei seen from a
+typical vertex and of the directions and lengths of its $d+1$ edges. Theorems~\ref{thm:plane} and~\ref{thm:space}
+make it explicit for $d=2$ and $d=3$, and Theorem~\ref{thm:mean} relates it to the mean typical edge length.
+
+D'Achille, Curien, Enriquez, Lyons and \"Unel proved that the separation of a typical vertex from its nuclei has the
+$\mathrm{Gamma}(d+1)$ law~\cite[Proposition~4.4]{DCELU}, computed the vertex intensities~\cite[Theorem~4.7]{DCELU},
+and gave the mean edge lengths $4/3$ for $d=2$ and $7/12$ for $d=3$~\cite[Table~1]{DCELU}. D'Achille and
+Th\"ale~\cite{DT} proved a hyperbolic Blaschke--Petkantschin formula~\cite[Proposition~4.1]{DT}, and from it computed
+the $k$-face volume densities of the IPVT and the mean volumes of its typical $k$-faces for all $d$ and
+$k$~\cite[Corollaries~2.1 and~2.4, Tables~1 and~2]{DT}; in particular they give the vertex intensity and the mean
+typical edge length in every dimension. Our result gives the whole joint law; the means are a check against both
+papers. Theorem~\ref{thm:main}(a) shows that $R$ is independent of the directions $U$ of the nuclei at a typical
+vertex, and gives the law of $U$ and the conditional law of the other nuclei given $(R,U)$. Theorem~\ref{thm:main}(b)
+gives the joint law of the directions and lengths of the $d+1$ edges, given $(R,U)$ and given $U$, and
+Theorems~\ref{thm:plane} and~\ref{thm:space} make it explicit for $d=2$ and $d=3$. Given $(R,U)$ the lengths are
+independent for $d=2$ but not for $d\ge3$, and given $U$ alone they are dependent in every dimension
+(Proposition~\ref{prop:dependent} and Remark~\ref{rem:dependentU}). Finally, the length of an edge is
+$\artanh c+\artanh c'$ (Lemma~\ref{lem:artanh}). With the law of the facet support $c$ (Proposition~\ref{prop:c}),
+this writes the known mean typical edge length as a one-dimensional integral (Theorem~\ref{thm:mean}).
+
+\subsection*{Notation for the statements}
+Let $\sigma$ be the uniform probability measure on the unit sphere $\Sph^{d-1}\subset\R^d$ and put $m=d-1$. For
+$U=(u_0,\dots,u_d)\in(\Sph^{d-1})^{d+1}$ let
+\begin{equation}\label{eq:D}
+D(U)=\bigl|\det[(1,u_i^{\mathsf T})]_{i=0,\dots,d}\bigr|,\qquad Z_d=\int D(U)\,\sigma^{\otimes(d+1)}(dU),
+\end{equation}
+where row $i$ of the $(d+1)\times(d+1)$ matrix is $(1,u_i^{\mathsf T})$. So $D(U)$ is $d!$ times the Euclidean volume
+of the simplex with vertices $u_0,\dots,u_d$. Almost surely these points are affinely independent. For each $i$ let
+$n_i\in\Sph^{d-1}$ be the unit normal of the facet opposite $u_i$ that points away from $u_i$, and let $c_i$ be its
+support:
+\begin{equation}\label{eq:nc}
+n_i\cdot u_j=c_i\quad(j\ne i),\qquad n_i\cdot u_i<c_i .
+\end{equation}
+For $t=(t_0,\dots,t_d)\in[0,\infty)^{d+1}$ and $\theta\in\Sph^{d-1}$ put
+\begin{equation}\label{eq:H}
+h_i(\theta,t_i)=\frac{1-c_i\tanh t_i}{1-(n_i\cdot\theta)\tanh t_i},\qquad
+H(U,t)=\int_{\Sph^{d-1}}\max\Bigl\{1,\max_{0\le i\le d}h_i(\theta,t_i)^m\Bigr\}\,\sigma(d\theta).
+\end{equation}
+We use the hyperboloid model, $\HH^d=\{x=(x_0,x')\in\R^{1+d}:x_0^2-|x'|^2=1,\ x_0>0\}$, with origin $o=(1,0)$. The
+unit sphere of the tangent space at $o$ is $\{0\}\times\Sph^{d-1}$, which we identify with $\Sph^{d-1}$; so
+$\exp_o(tn)=(\cosh t,\sinh t\,n)$. The corona is $\Sph^{d-1}\times(0,\infty)$; its points $(\theta,r)$ have an angle
+$\theta$ and a radius $r$, and the separation of $x\in\HH^d$ from $(\theta,r)$ is $r(x_0-x'\cdot\theta)^{d-1}$
+(Section~\ref{sec:setting}). We write $\Pp^0$ and $\E^0$ for the Palm distribution of the vertices of $\cV_d$, defined
+as in~\cite[Section~4.1]{DCELU} and recalled in~\eqref{eq:palm}. Under $\Pp^0$ the origin is a vertex, called the
+\emph{typical vertex}.
+
+\begin{theorem}\label{thm:main}
+Let $d\ge2$. Under $\Pp^0$, list the $d+1$ nuclei closest to $o$ in uniformly random order as
+$(u_0,R),\dots,(u_d,R)$, and let $N'$ be the other nuclei. Put $U=(u_0,\dots,u_d)$.
+\begin{enumerate}
+\item[(a)] The pair $(R,U)$ has density $\frac{r^de^{-r}}{d!}\cdot\frac{D(U)}{Z_d}$ with respect to
+$dr\,\sigma^{\otimes(d+1)}(dU)$. So $R\sim\mathrm{Gamma}(d+1)$ (shape $d+1$, rate $1$) (the law of $R$
+is~\cite[Proposition~4.4]{DCELU}), $U$ has density $D/Z_d$, and $R$ and $U$ are independent. Given $(R,U)$, the process $N'$ is a Poisson process on $\Sph^{d-1}\times(R,\infty)$ with intensity
+$\sigma(d\theta)\,dr$. The vertex intensity of $\cV_d$ is
+\begin{equation}\label{eq:intensity}
+I_{d,0}=\frac{(d-1)^dZ_d}{d+1},
+\end{equation}
+which is~\cite[Corollary~2.1]{DT} with $k=0$ and equals $1/\mathrm{IDV}_d$~\cite[Theorem~4.7]{DCELU}, where
+$\mathrm{IDV}_d$ is the mean volume of the typical ideal Delaunay simplex~\cite[(4.13)]{DCELU}; it equals
+$1/\pi$ for $d=2$ and $16\pi/35$ for $d=3$.
+\item[(b)] Almost surely $o$ has exactly $d+1$ neighbours. They are the points $\exp_o(L_in_i)$, $i=0,\dots,d$, with
+$0<L_i<\infty$. The edge from $o$ to $\exp_o(L_in_i)$ is the intersection of the cells of the nuclei $(u_j,R)$,
+$j\ne i$. For every $t\in[0,\infty)^{d+1}$,
+\begin{equation}\label{eq:survival}
+\Pp^0\bigl(L_i>t_i\text{ for all }i\bigm|R,U\bigr)=e^{-R(H(U,t)-1)},\qquad
+\Pp^0\bigl(L_i>t_i\text{ for all }i\bigm|U\bigr)=H(U,t)^{-(d+1)}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+The neighbours form the unordered set $\{\exp_o(L_in_i):0\le i\le d\}$. Their joint law is the image of the law of
+$(U,L)$, $L=(L_0,\dots,L_d)$, and this law is determined by the probabilities $\Pp^0(U\in A,\ L_i>t_i\text{ for all
+}i)=Z_d^{-1}\int_AD\,H(\cdot,t)^{-(d+1)}\,d\sigma^{\otimes(d+1)}$ for Borel sets $A$ and $t\in[0,\infty)^{d+1}$. A
+threshold $t_i=0$ gives $h_i\equiv1$ and removes the coordinate $i$. Under $\Pp^0$ the frame at $o$ is uniformly
+rotated, so these formulas describe the neighbours up to a uniform rotation about the vertex, as the question asks.
+
+The $\mathrm{Gamma}(d+1)$ law of $R$ is~\cite[Proposition~4.4]{DCELU}. There it is obtained as a limit of
+Poisson--Voronoi tessellations of positive intensity, with Chapron's local Blaschke--Petkantschin
+formula~\cite[Proposition~1.1]{Ch}. Our proof is direct and takes no limit. What part~(a) adds is the joint law of
+$(R,U,N')$: the independence of $R$ and $U$, the law $D/Z_d$ of $U$, and the conditional law of $N'$ given $(R,U)$,
+which part~(b) uses. Remark~\ref{rem:BP} relates part~(a) to the Blaschke--Petkantschin formulas
+of~\cite{DT,ChT,Ch,CCE} and to Miles' Euclidean theorem. Formula~\eqref{eq:intensity} with the closed form of $Z_d$
+is~\cite[Corollary~2.1]{DT}, and Remark~\ref{rem:Zd} proves the identity $(d-1)^dZ_d=(d+1)/\mathrm{IDV}_d$.
+
+In the plane the facets are chords of the unit circle. For $d=2$ let $2\alpha_i$ be the length of the arc between the
+two points $u_j$, $j\ne i$, that does not contain $u_i$. Then $c_i=\cos\alpha_i$ and $\alpha_0+\alpha_1+\alpha_2=\pi$.
+
+\begin{theorem}\label{thm:plane}
+Let $d=2$. Under $\Pp^0$ the half-gaps $(\alpha_0,\alpha_1)$ have density $\frac8{3\pi}\sin\alpha_0\sin\alpha_1
+\sin(\alpha_0+\alpha_1)$ on $\{\alpha_0,\alpha_1>0,\ \alpha_0+\alpha_1<\pi\}$, and $\alpha_2=\pi-\alpha_0-\alpha_1$.
+The angle between the edges $i$ and $j$ at $o$ is $\pi-\alpha_k$, where $\{i,j,k\}=\{0,1,2\}$. Given $(R,U)$ the
+three lengths are independent, and
+\begin{equation}\label{eq:plane}
+\begin{gathered}
+\Pp^0\bigl(L_i>t_i\ (i=0,1,2)\bigm|U\bigr)=\Bigl[1+\sum_{i=0}^2A(t_i,\alpha_i)\Bigr]^{-3},\\
+A(t,\alpha)=\frac2\pi(\cosh t-\cos\alpha\sinh t)\arctan\bigl(e^t\tan\tfrac\alpha2\bigr)-\frac\alpha\pi .
+\end{gathered}
+\end{equation}
+Each half-gap $\alpha_i$ has density
+\begin{equation}\label{eq:halfgap}
+f(\alpha)=\frac4{3\pi}\sin\alpha\,\bigl[(\pi-\alpha)\cos\alpha+\sin\alpha\bigr],\qquad0<\alpha<\pi .
+\end{equation}
+\end{theorem}
+
+For $d\ge3$ the caps $\{\theta:n_i\cdot\theta>c_i\}$ can overlap, and then the edges are not conditionally
+independent given $(R,U)$ (Proposition~\ref{prop:dependent}). In dimension three one edge is still explicit. For an
+edge from a vertex $x$ to a vertex $y$, the $d$ nuclei whose cells contain the edge define a facet at $x$ and at $y$.
+Let $c_{x\to y}$ be the support of this facet seen from $x$, that is, the common value of the cosines of the angles
+at $x$ between the edge and the directions of these $d$ nuclei (for the edge $i$ at $o$, $c_{o\to y}=c_i$).
+
+\begin{theorem}\label{thm:space}
+Let $d=3$ and $q_i=(1-c_i)/2$. Under $\Pp^0$ each $q_i$ has the $\mathrm{Beta}(3,5)$ law, with density
+$105q^2(1-q)^4$ on $(0,1)$, and
+\begin{equation}\label{eq:space}
+\Pp^0\bigl(L_i>t\bigm|U\bigr)=\Pp^0\bigl(L_i>t\bigm|q_i\bigr)=\bigl[1+q_i^2(e^{2t}-1)\bigr]^{-4},\qquad t\ge0.
+\end{equation}
+Let $y_i=\exp_o(L_in_i)$ and $v_i=(1-c_{y_i\to o})/2$. Then $L_i=\frac12\log\frac{1-q_i}{q_i}+\frac12\log\frac{1-v_i}{v_i}$,
+and $(q_i,v_i)$ has the symmetric density
+\begin{equation}\label{eq:qv}
+\frac{420\,q^3v^3}{(q+v)^5},\qquad q,v>0,\ q+v<1 .
+\end{equation}
+The mean length is $\E^0L_i=7/12$, the value of~\cite[Table~1]{DCELU} and~\cite[Table~2]{DT}.
+\end{theorem}
+
+The relation between $L_i$, $q_i$ and $v_i$ holds in every dimension: the length of an edge from $x$ to $y$ is
+$\artanh c_{x\to y}+\artanh c_{y\to x}$ (Lemma~\ref{lem:artanh}). With the mass-transport principle this gives a
+one-dimensional representation of the mean typical edge length, which~\cite[Corollary~2.4]{DT} gives in closed form.
+For $d\ge2$ let $\rho_d$ be the density of $n\cdot\theta$ when $\theta$
+has law $\sigma$, and put
+\begin{equation}\label{eq:pd}
+\begin{gathered}
+\rho_d(a)=\frac{(1-a^2)^{(d-3)/2}}{B(\frac12,\frac{d-1}2)},\qquad g_d(c)=\int_{-1}^c(c-a)\rho_d(a)\,da,\\
+p_d(c)=\frac{(1-c^2)^{(d-2)(d+1)/2}g_d(c)}{\int_{-1}^1(1-s^2)^{(d-2)(d+1)/2}g_d(s)\,ds},
+\end{gathered}
+\end{equation}
+for $-1<a,c<1$, where $B$ is the beta function.
+
+\begin{theorem}\label{thm:mean}
+Let $d\ge2$. Under $\Pp^0$ each $c_i$ has density $p_d$. The length of a uniformly chosen edge at the typical vertex
+has the law of the length of the typical edge of $\cV_d$. The mean length of the typical edge, given in closed form
+in~\cite[Corollary~2.4]{DT}, has the representation
+\begin{equation}\label{eq:mean}
+\frac{\tilde I_{d,1}}{I_{d,1}}=\int_{-1}^1\log\frac{1+c}{1-c}\;p_d(c)\,dc ,
+\end{equation}
+where $I_{d,1}$ and $\tilde I_{d,1}$ are the counting and the length intensities of the edges~\cite[Section~4.2]{DCELU}.
+For $d=2$ and $d=3$ the integral equals $4/3$ and $7/12$, the values of~\cite[Table~1]{DCELU}
+and~\cite[Table~2]{DT}.
+\end{theorem}
+
+The new parts of Theorem~\ref{thm:mean} are the law $p_d$ of the facet support, the fact that $L_I$ has the law of
+the typical edge length, and the representation~\eqref{eq:mean}. Both sides of~\eqref{eq:mean} and the closed form
+of~\cite[Corollary~2.4]{DT} are the mean length of the typical edge, so they agree in every dimension. For $d=4$
+and $d=5$ the closed form gives $524288/1486485$~\cite[Table~2]{DT} and $161/660$; the latter follows
+from~\cite[Corollary~2.4]{DT} with the value $\mathsf J_{5,1}=5/2$ listed after~\cite[(4.12)]{DCELU}. A numerical
+evaluation of~\eqref{eq:mean} gives both values to $30$ digits (Section~\ref{sec:num}), which is a consistency check.
+
+The proofs are direct. Section~\ref{sec:setting} recalls the construction of $\cV_d$ and writes the nuclei as null
+vectors in Minkowski space, where invariance under isometries becomes a short computation (Lemma~\ref{lem:invariance}).
+Section~\ref{sec:palm} computes the Palm law by the multivariate Mecke equation and a change of variables
+(Lemma~\ref{lem:jacobian}), the ideal analogue of a hyperbolic Blaschke--Petkantschin formula. Section~\ref{sec:edges} follows each edge from the vertex until a new nucleus becomes as close
+as the old ones; the joint survival function is the void probability of the union of the regions where such nuclei can
+lie. Sections~\ref{sec:plane} and~\ref{sec:space} treat $d=2$ and $d\ge3$, and Section~\ref{sec:mean} proves
+Theorem~\ref{thm:mean}. Section~\ref{sec:num} compares the formulas with a simulation of $\cV_d$.
+
+\section{Setting}\label{sec:setting}
+
+\subsection{Hyperbolic space}
+We use the hyperboloid model~\cite{Rat}. For $a=(a_0,a')$ and $b=(b_0,b')$ in $\R^{1+d}$ put
+$\ip ab=-a_0b_0+a'\cdot b'$. Then $\HH^d=\{x:\ip xx=-1,\ x_0>0\}$, and the distance satisfies $\cosh
+d(x,y)=-\ip xy$. Let $G$ be the group of linear maps of $\R^{1+d}$ that preserve $\ip\cdot\cdot$ and map $\HH^d$ to
+itself; it is the group of isometries of $\HH^d$. The stabilizer of $o$ is the orthogonal group $O(d)$ acting on $x'$.
+The tangent space at $x\in\HH^d$ is $T_x=\{w:\ip xw=0\}$, on which $\ip\cdot\cdot$ is positive definite. Let $S_x$ be
+its unit sphere and $\sigma_x$ the uniform probability on $S_x$; so $\sigma_o=\sigma$. The geodesic from $x$ in the
+direction $w\in S_x$ is $\exp_x(tw)=\cosh t\,x+\sinh t\,w$. In the chart $x'\mapsto(\sqrt{1+|x'|^2},x')$ the volume
+measure is $\vol(dx)=dx'/x_0$. The Klein coordinate of $x$ is $k=x'/x_0$, which lies in the open unit ball.
+
+The future light cone is $C_+=\{\xi\in\R^{1+d}:\ip\xi\xi=0,\ \xi_0>0\}$. Each $\xi\in C_+$ is $\xi=\xi_0(1,\theta)$
+with $\theta\in\Sph^{d-1}$. The ray $\R_+(1,\theta)$ represents the point $\theta$ of the ideal boundary: since
+$2e^{-t}\exp_x(tw)\to x+w$ as $t\to\infty$, the geodesic $\exp_x(tw)$ tends to $\theta$ if and only if
+$x+w\in\R_+(1,\theta)$. For $x\in\HH^d$ and $\xi\in C_+$ we have $\rho=-\ip x\xi\ge x_0|\xi'|-|x'||\xi'|>0$, and
+$w=\xi/\rho-x$ satisfies $\ip xw=0$ and $\ip ww=1$; so
+\begin{equation}\label{eq:decomp}
+\xi=\rho\,(x+w),\qquad\rho=-\ip x\xi,\quad w\in S_x ,
+\end{equation}
+and this decomposition is unique. We call $w$ the direction of $\xi$ seen from $x$.
+
+\subsection{The ideal Poisson--Voronoi tessellation}
+We recall the construction of~\cite{DCELU}. The corona is $\Sph^{d-1}\times(0,\infty)$~\cite[Section~3.3]{DCELU}. Its
+points $(\theta,r)$ have angle $\theta$ and radius $r=\frac{c_d}{d-1}e^{(d-1)\delta}$, where $\delta$ is the delay
+and $c_d=2^{2-d}\pi^{d/2}/\Gamma(d/2)$. Let $N$ be a Poisson process on the corona with intensity
+$\sigma\otimes\Leb$~\cite[Theorem~1.2 and Section~3.3]{DCELU}; its points are the ideal nuclei. In the ball model the
+separation of $z$ from $(\theta,r)$ is $r/K(z,\theta)$, where
+$K(z,\theta)=\bigl((1-|z|^2)/|z-\theta|^2\bigr)^{d-1}$ is the Poisson kernel~\cite[Lemma~3.3]{DCELU}. The point
+$z$ of the ball corresponds to $x=\bigl(1+|z|^2,2z\bigr)/(1-|z|^2)$ in the hyperboloid, and then
+$x_0-x'\cdot\theta=|z-\theta|^2/(1-|z|^2)$, which is $e^{d_\theta(z)}$ for the horofunction $d_\theta$ of the proof
+of~\cite[Lemma~3.3]{DCELU}. So, with $m=d-1$,
+\begin{equation}\label{eq:sep}
+\sep\bigl(x,(\theta,r)\bigr)=r\,(x_0-x'\cdot\theta)^m .
+\end{equation}
+The cell of a nucleus $(\theta,r)$ is the set of $x$ whose separation from $(\theta,r)$ is at most that from every
+other nucleus, and $\cV_d$ is the collection of these cells~\cite[Theorem~1.2]{DCELU}. If the nuclei are written as points $(u,s)$ with
+intensity $\sigma(du)\,ds$ and score $s(x_0-x'\cdot u)^m$, the smallest score winning, then $u=\theta$, $s=r$, and the
+score is the separation~\eqref{eq:sep}.
+
+We keep the notation of~\cite{DCELU} for the corona and its points. A corona point is also a null vector:
+\begin{equation}\label{eq:xi}
+\xi(\theta,r)=r^{1/m}(1,\theta)\in C_+,\qquad \sep\bigl(x,(\theta,r)\bigr)=\bigl(-\ip x{\xi(\theta,r)}\bigr)^m .
+\end{equation}
+So $x$ lies in the cell of $\xi\in N$ if and only if $-\ip x\xi\le-\ip x\eta$ for all $\eta\in N$. We use both
+descriptions and write $N$ also for the image of the corona process in $C_+$. Its intensity $\nu$ is the image of
+$\sigma\otimes\Leb$. Writing $\xi=(|\xi'|,\xi')$ and $\omega_{k}=2\pi^{(k+1)/2}/\Gamma(\frac{k+1}2)$ for the area of
+$\Sph^k$, polar coordinates $\xi'=\varrho\theta$ with $r=\varrho^m$ give
+\begin{equation}\label{eq:nu}
+\nu(d\xi)=\frac m{\omega_{d-1}}\,\frac{d\xi'}{|\xi'|},
+\end{equation}
+since $\sigma(d\theta)\,dr=\omega_{d-1}^{-1}A(d\theta)\,m\varrho^{d-2}d\varrho$ and
+$d\xi'/|\xi'|=\varrho^{d-2}\,d\varrho\,A(d\theta)$, where $A$ is the area measure of $\Sph^{d-1}$.
+
+Almost surely $\cV_d$ is a locally finite, face-to-face and normal tessellation: each $k$-face is the intersection of
+exactly $d-k+1$ cells~\cite[Proposition~3.7]{DCELU}. Its faces of dimension less than $d$ are bounded~\cite[proof of
+Theorem~1.3]{DCELU}. The vertices are the $0$-faces and the edges the $1$-faces. Two vertices are neighbours if they are
+the endpoints of an edge. A vertex $v$ lies in exactly $d+1$ cells; their nuclei are the nuclei at minimal separation
+from $v$.
+
+\subsection{Invariance}
+The group $G$ acts linearly on $C_+$, since it preserves $\ip\cdot\cdot$ and maps $\HH^d$ to itself.
+
+\begin{lemma}\label{lem:invariance}
+The measure $\nu$ on $C_+$ is invariant under $G$.
+\end{lemma}
+
+\begin{proof}
+Every $g\in G$ is a product $g=k_1b_sk_2$ with $k_1,k_2\in O(d)$ and $b_s$ the boost
+$b_s(\xi_0,\xi_1,\xi'')=(\cosh s\,\xi_0+\sinh s\,\xi_1,\ \sinh s\,\xi_0+\cosh s\,\xi_1,\ \xi'')$ for some $s\in\R$.
+Indeed, choose $k_1\in O(d)$ and $s\ge0$ with $k_1^{-1}go=(\cosh s,\sinh s,0,\dots,0)=b_so$; then $b_s^{-1}k_1^{-1}g$
+fixes $o$, so it lies in $O(d)$. The group $O(d)$ preserves $|\xi'|$ and Lebesgue measure, hence~$\nu$. For the boost,
+write the action on $\xi'\in\R^d\setminus\{0\}$, with $\xi_0=|\xi'|$, as
+$\psi(\xi')=(\sinh s\,|\xi'|+\cosh s\,\xi_1,\ \xi_2,\dots,\xi_d)$. It is a bijection of $\R^d\setminus\{0\}$ with
+inverse given by $b_{-s}$. Only the first row of its Jacobian matrix differs from the identity, so
+\[
+\det D\psi(\xi')=\frac{\partial\psi_1}{\partial\xi_1}=\frac{\sinh s\,\xi_1}{|\xi'|}+\cosh s
+=\frac{\cosh s\,|\xi'|+\sinh s\,\xi_1}{|\xi'|}=\frac{|\psi(\xi')|}{|\xi'|},
+\]
+because the time coordinate of $b_s\xi$ is $\cosh s\,|\xi'|+\sinh s\,\xi_1$ and equals $|\psi(\xi')|$, as $b_s\xi$
+is null. By the change of variables formula, $\int F(\psi(\xi'))\,d\xi'/|\xi'|=\int F(\eta)\,d\eta/|\eta|$ for every
+measurable $F\ge0$. With~\eqref{eq:nu} this is the invariance of $\nu$ under $b_s$.
+\end{proof}
+
+\begin{corollary}\label{cor:action}
+\begin{enumerate}
+\item[(a)] For $g\in G$, $x\in\HH^d$ and $\xi\in C_+$, $\sep(gx,g\xi)=\sep(x,\xi)$. In corona coordinates $g$ acts by
+$(\theta,r)\mapsto(\theta^g,r\lambda_g(\theta)^m)$, where $g(1,\theta)=\lambda_g(\theta)(1,\theta^g)$ and
+$\lambda_g(\theta)=(g(1,\theta))_0>0$. The map $\theta\mapsto\theta^g$ is conformal with factor
+$\lambda_g(\theta)^{-1}$, so $g$ multiplies the radius by the power $-(d-1)$ of the conformal factor at $\theta$. This
+action coincides with the action~\cite[(3.10)]{DCELU} and preserves $\sigma\otimes\Leb$. Hence the laws of $N$ and $\cV_d$ are invariant under $G$.
+\item[(b)] For $x\in\HH^d$ and $a>0$, $(\sigma\otimes\Leb)\{(\theta,r):\sep(x,(\theta,r))<a\}=a$. Equivalently,
+$\int_{\Sph^{d-1}}(x_0-x'\cdot\theta)^{-m}\sigma(d\theta)=1$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) The first claim holds because $g$ preserves $\ip\cdot\cdot$. Since $g$ preserves $C_+$, $g(1,\theta)$ is a
+positive multiple of some $(1,\theta^g)$, and, with $\lambda=\lambda_g(\theta)$, $g\xi(\theta,r)=r^{1/m}\lambda(1,\theta^g)=\xi(\theta^g,r\lambda^m)$.
+For the conformal factor let $\tau\perp\theta$ and put $\eta=g(0,\tau)$. Differentiating
+$\theta^g=(g(1,\theta))'/(g(1,\theta))_0$ in the direction $\tau$ gives $\lambda\,\delta\theta^g=\eta'-\eta_0\theta^g$.
+From $\ip\eta{g(1,\theta)}=\ip{(0,\tau)}{(1,\theta)}=0$ we get $\eta'\cdot\theta^g=\eta_0$, so
+$\lambda^2|\delta\theta^g|^2=|\eta'|^2-\eta_0^2=\ip\eta\eta=|\tau|^2$. To compare with~\cite{DCELU}, note
+$\lambda=-\ip o{g(1,\theta)}=-\ip{g^{-1}o}{(1,\theta)}=y_0-y'\cdot\theta$ with $y=g^{-1}o$. In ball coordinates
+$r\lambda^m=r/K(g^{-1}o,\theta)$, which is the radius in~\cite[(3.10)]{DCELU}. The action on the corona is the action
+on $C_+$ read through the bijection~\eqref{eq:xi}, so Lemma~\ref{lem:invariance} gives the invariance of
+$\sigma\otimes\Leb$. The cells are defined by separations, so $g$ maps the cells of $N$ onto the cells of $gN$.
+
+(b) Choose $g\in G$ with $go=x$. By~(a) the set is the image under $g$ of $\{(\theta,r):\sep(o,(\theta,r))<a\}=
+\Sph^{d-1}\times(0,a)$, which has measure $a$. The measure of the set is also $\int a(x_0-x'\cdot\theta)^{-m}
+\sigma(d\theta)$ by~\eqref{eq:sep}.
+\end{proof}
+
+Lemma~3.10 of~\cite{DCELU} states the invariance in~(a). Its proof notes that the invariance can be checked directly
+on the corona using the equivariance of harmonic measure, and then proves it by approximation with Poisson processes
+of positive intensity. Lemma~\ref{lem:invariance} and part~(a) carry out that direct check. Part~(b) is the statement that the Poisson kernel integrates to one.
+
+\subsection{Palm distribution and mass transport}
+We use the Palm distribution of~\cite[Section~4.1]{DCELU}. For $x\in\HH^d$ let $G^x=\{\varphi\in G:\varphi o=x\}$ and
+let $\kappa_x$ be the image of the Haar probability on $O(d)$ under $k\mapsto\varphi_xk$, for any $\varphi_x\in G^x$.
+Let $V=V(N)$ be the set of vertices of $\cV_d$. For a counting measure $M$ on the corona and $\varphi\in G$ let
+$\varphi^{-1}M$ be its image under $\varphi^{-1}$. The Palm distribution $\Pp^0$ of the corona process seen from a
+typical vertex is the probability measure on counting measures such that
+\begin{equation}\label{eq:palm}
+\E\sum_{v\in V}\int_{G^v}F(v,\varphi^{-1}N)\,\kappa_v(d\varphi)=I_{d,0}\int_{\HH^d}\E^0\bigl[F(x,N)\bigr]\vol(dx)
+\end{equation}
+for every measurable $F\ge0$; this is the refined Campbell theorem of~\cite[Section~4.1]{DCELU}, and $I_{d,0}$ is the
+vertex intensity. Since $\cV_d$ and $N$ are equivariant functions of each other~\cite[Theorem~3.11]{DCELU}, this is
+the Palm distribution of $\cV_d$ at a typical vertex. A property of a vertex and of the configuration seen from it
+holds almost surely at every vertex if and only if it holds $\Pp^0$-almost surely at $o$: apply~\eqref{eq:palm} to the
+indicator that it fails.
+
+\begin{lemma}[Mass transport]\label{lem:mtp}
+Let $M=M(N)$ be a random measure on $\HH^d\times\HH^d$, a measurable function of $N$, with
+$M(gN)(gA\times gB)=M(N)(A\times B)$ for $g\in G$ and Borel $A,B$. Then $\E M(A\times\HH^d)=\E M(\HH^d\times A)$ for
+every Borel $A$.
+\end{lemma}
+
+\begin{proof}
+By Corollary~\ref{cor:action}(a) the mean measure $\E M$ is invariant under the diagonal action of $G$, which is
+unimodular. The claim is the mass-transport principle~\cite[Theorem~8.47]{LP}, in the form used
+in~\cite[proofs of Propositions~4.2 and~4.3]{DCELU}.
+\end{proof}
+
+\section{The Palm law of a typical vertex}\label{sec:palm}
+
+\begin{lemma}\label{lem:tie}
+Let $\xi_0,\dots,\xi_d\in C_+$ be linearly independent. There is at most one $x\in\HH^d$ with
+$\ip x{\xi_0}=\dots=\ip x{\xi_d}$.
+\end{lemma}
+
+\begin{proof}
+Such an $x$ is orthogonal to $\xi_i-\xi_0$ for $1\le i\le d$. These $d$ vectors are linearly independent, so the
+vectors orthogonal to them form a line, and a line through $0$ meets $\HH^d$ in at most one point.
+\end{proof}
+
+If such an $x$ exists we call it the tie point of $(\xi_0,\dots,\xi_d)$. By~\eqref{eq:xi} it is the unique point at
+equal separation from the $d+1$ nuclei.
+
+Let $\Omega=\{(x,r,w_0,\dots,w_d):x\in\HH^d,\ r>0,\ w_i\in S_x\}$, with the measure
+$\Lambda(dx\,dr\,dw)=\vol(dx)\,dr\,\prod_i\sigma_x(dw_i)$. For $p=(x,r,w)\in\Omega$ put
+\begin{equation}\label{eq:Phi}
+\Phi(p)=\bigl(r^{1/m}(x+w_0),\dots,r^{1/m}(x+w_d)\bigr)\in C_+^{d+1},\qquad D_x(w)=\bigl|\det[x+w_0,\dots,x+w_d]\bigr|,
+\end{equation}
+where the matrix has the columns $x+w_i\in\R^{1+d}$. By~\eqref{eq:decomp}, $\Phi(p)$ is the tuple of nuclei at
+separation $r$ from $x$ in the directions $w_i$. At $x=o$, $D_o(w)=D(U)$ with $w_i=(0,u_i)$, and $D_{gx}(gw)=D_x(w)$
+for $g\in G$, since $|\det g|=1$. The next lemma is the ideal analogue of the case $k=0$ of the hyperbolic
+Blaschke--Petkantschin formula (Remark~\ref{rem:BP}). Its proof is self-contained and takes no limit.
+
+\begin{lemma}\label{lem:jacobian}
+For every measurable $F\ge0$ on $C_+^{d+1}$ that vanishes on tuples without a tie point,
+\begin{equation}\label{eq:jacobian}
+\int_{C_+^{d+1}}F\,d\nu^{\otimes(d+1)}=\int_\Omega F(\Phi(x,r,w))\,(mr)^dD_x(w)\,\Lambda(dx\,dr\,dw).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\Omega^*=\{D_x(w)\ne0\}$ and let $T$ be the set of linearly independent tuples in $C_+^{d+1}$ with a tie point.
+Linearly dependent tuples form a $\nu^{\otimes(d+1)}$-null set, the zero set of a nonzero polynomial, and the right
+side of~\eqref{eq:jacobian} vanishes off $\Omega^*$. We show that $\Phi$ is a diffeomorphism from $\Omega^*$ onto $T$
+and compute its Jacobian.
+
+For $p\in\Omega^*$ the vectors $\Phi(p)_i$ are linearly independent and $-\ip x{\Phi(p)_i}=r^{1/m}$ for all $i$, so
+$\Phi(p)\in T$ with tie point $x$. Conversely, let $\xi\in T$ have tie point $x$ (unique by Lemma~\ref{lem:tie}). The
+decomposition~\eqref{eq:decomp} gives $\xi_i=\rho_i(x+w_i)$ with $\rho_i=-\ip x{\xi_i}$, and all $\rho_i$ are equal,
+say to $\rho$. So $\xi=\Phi(x,\rho^m,w)$, and this is the only preimage. The tie point is the unit future timelike
+vector spanning the orthogonal complement of $\mathrm{span}\{\xi_i-\xi_0\}$, a smooth function of $\xi$ on the open set
+$T$; so the inverse map is smooth.
+
+The group $G$ acts on $\Omega$ by $g(x,r,w)=(gx,r,gw)$. This preserves $\Lambda$, because $\vol$ is invariant and $g$
+maps $S_x$ isometrically onto $S_{gx}$. The map $\Phi$ is equivariant, $\Phi(gp)=g\Phi(p)$, by linearity, and
+$\nu^{\otimes(d+1)}$ is invariant by Lemma~\ref{lem:invariance}. Let $J$ be the Jacobian of $\Phi$ with respect to
+$\Lambda$ and $\nu^{\otimes(d+1)}$, so that $\int_TF\,d\nu^{\otimes(d+1)}=\int_{\Omega^*}F\circ\Phi\,J\,d\Lambda$. It is
+continuous, and the invariance of both measures and the equivariance of $\Phi$ give $J(gp)=J(p)$. It remains to compute
+$J$ at points $(o,r,U)$.
+
+Near such a point use the chart $(y,r,u_0,\dots,u_d)\mapsto(x(y),r,B_yu_0,\dots,B_yu_d)$ of $\Omega$, where
+$y\in\R^d$, $x(y)=(\sqrt{1+|y|^2},y)$, $u_i\in\Sph^{d-1}$ is identified with $(0,u_i)\in S_o$, and
+\[
+B_y=\begin{pmatrix}x_0&y^{\mathsf T}\\ y&I+\frac{yy^{\mathsf T}}{1+x_0}\end{pmatrix}
+\]
+is the boost with $B_yo=x(y)$. In this chart $\Lambda=x_0(y)^{-1}dy\,dr\,\prod_i\sigma(du_i)$, because $B_y$ maps
+$\sigma$ onto $\sigma_{x(y)}$. In corona coordinates $(\theta_i,r_i)$ we have $\nu^{\otimes(d+1)}=\prod_i\sigma(d\theta_i)\,
+dr_i$, and since $B_y(1,u)=x(y)+B_y(0,u)$ has time coordinate $x_0+y\cdot u$,
+\[
+r_i=r\,(x_0+y\cdot u_i)^m,\qquad\theta_i=\frac{\bigl(B_y(1,u_i)\bigr)'}{x_0+y\cdot u_i}.
+\]
+At $y=0$: $r_i=r$ and $\theta_i=u_i$ for all $U$, so $\partial r_i/\partial u_j=0$ and $\partial\theta_i/\partial u_j$
+is the identity of $T_{u_i}\Sph^{d-1}$ if $j=i$ and zero otherwise. Also $\partial r_i/\partial r=1$ and $\partial
+r_i/\partial y=mr\,u_i^{\mathsf T}$, as $\partial x_0/\partial y=0$ at $y=0$. Ordering the variables as
+$(r,y;u)$ and $(r_0,\dots,r_d;\theta)$, the differential is block triangular with diagonal blocks
+$[(1,mr\,u_i^{\mathsf T})]_{i=0,\dots,d}$ and the identity. Hence
+$J(o,r,U)=\bigl|\det[(1,mr\,u_i^{\mathsf T})]\bigr|=(mr)^dD(U)$. For $g\in G$ with $go=x$,
+$J(x,r,w)=J(o,r,g^{-1}w)=(mr)^dD(g^{-1}w)=(mr)^dD_x(w)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(a)]
+Let $\mathcal T(N)$ be the set of ordered $(d+1)$-tuples of distinct points of $N$ that are linearly independent, have
+a tie point $x$, and are such that no point of $N$ has separation from $x$ smaller than their common separation. By
+the multivariate Mecke equation~\cite[Corollary~3.2.3]{SW}, almost surely every $(d+1)$-tuple of distinct points of $N$ is
+linearly independent, since the expected number of dependent tuples is $\nu^{\otimes(d+1)}$ of a null set. By
+normality, the tie point of a tuple in $\mathcal T(N)$ lies in exactly $d+1$ cells and is a vertex, and every vertex
+arises from exactly $(d+1)!$ tuples, the orderings of the nuclei of its $d+1$ cells.
+
+Let $F\ge0$ be measurable on $\HH^d\times\{\text{counting measures}\}\times C_+^{d+1}$. Apply~\eqref{eq:palm} to
+the average of $F(v,\varphi^{-1}N,\cdot)$ over the $(d+1)!$ orderings of the images of the nuclei of $v$. Writing
+$\xi^0$ for the nuclei of $o$ listed in uniformly random order, this gives
+\begin{multline}\label{eq:LHS}
+I_{d,0}\int_{\HH^d}\E^0\bigl[F(x,N,\xi^0)\bigr]\vol(dx)=\mathrm{LHS}\\
+:=\frac1{(d+1)!}\,\E\sum_{\xi\in\mathcal T(N)}
+\int_{G^{x(\xi)}}F\bigl(x(\xi),\varphi^{-1}N,\varphi^{-1}\xi\bigr)\kappa_{x(\xi)}(d\varphi),
+\end{multline}
+where $x(\xi)$ is the tie point and $\varphi^{-1}$ is applied to each entry of $\xi$. For a linearly independent
+$\xi\in C_+^{d+1}$ with tie point $x$ and common separation $r$, the tuple $\xi$ belongs to $\mathcal T(N+\sum_i\delta_{\xi_i})$ if and only if $N$ has no point in
+$B_x(r)=\{\eta:\sep(x,\eta)<r\}$, up to a null event. The multivariate Mecke equation~\cite[Corollary~3.2.3]{SW} and
+Lemma~\ref{lem:jacobian} give
+\begin{multline*}
+(d+1)!\,\mathrm{LHS}=\int_\Omega(mr)^dD_x(w)\,\E\Bigl[\mathbf 1\{N(B_x(r))=0\}\\
+\times\int_{G^x}
+F\bigl(x,\varphi^{-1}N+\textstyle\sum_i\delta_{\varphi^{-1}\Phi(p)_i},\varphi^{-1}\Phi(p)\bigr)\kappa_x(d\varphi)\Bigr]
+\Lambda(dp),
+\end{multline*}
+with $p=(x,r,w)$. Fix $x$ and $\varphi\in G^x$. By~\eqref{eq:decomp}, $\varphi^{-1}\Phi(p)_i=r^{1/m}(o+\varphi^{-1}w_i)$
+is the corona point $(\varphi^{-1}w_i,r)$. By Corollary~\ref{cor:action}(a), $\varphi^{-1}N$ has the law of $N$ and
+$\{N(B_x(r))=0\}=\{\varphi^{-1}N(B_o(r))=0\}$, with $B_o(r)=\Sph^{d-1}\times(0,r)$. The map $\varphi^{-1}$ carries
+$\sigma_x$ to $\sigma$, and $D_x(w)=D(\varphi^{-1}w)$. By Fubini's theorem,
+\begin{multline*}
+(d+1)!\,\mathrm{LHS}=\int_{\HH^d}\vol(dx)\int_0^\infty(mr)^d\,dr\\
+\times\int D(U)\,\E\Bigl[\mathbf 1\{N(B_o(r))=0\}\,
+F\bigl(x,N+\textstyle\sum_i\delta_{(u_i,r)},((u_i,r))_i\bigr)\Bigr]\sigma^{\otimes(d+1)}(dU).
+\end{multline*}
+The restrictions of $N$ to $B_o(r)$ and to its complement are independent, and $\Pp(N(B_o(r))=0)=e^{-r}$. So the
+expectation equals $e^{-r}\E F(x,N_{>r}+\sum_i\delta_{(u_i,r)},((u_i,r))_i)$, where $N_{>r}$ is a Poisson process with
+intensity $\sigma(d\theta)\,dr'$ on $r'>r$. Taking $F=\mathbf 1_A(x)$ with $\vol(A)=1$ in~\eqref{eq:LHS} gives
+\[
+I_{d,0}=\frac{m^d}{(d+1)!}\int_0^\infty r^de^{-r}\,dr\;Z_d=\frac{(d-1)^dZ_d}{d+1}.
+\]
+Taking $F=\mathbf 1_A(x)\,F_1(N,\xi)$ and dividing by $I_{d,0}$ gives
+\[
+\E^0F_1(N,\xi^0)=\int_0^\infty\frac{r^de^{-r}}{d!}\,dr\int\frac{D(U)}{Z_d}\,
+\E F_1\bigl(N_{>r}+\textstyle\sum_i\delta_{(u_i,r)},((u_i,r))_i\bigr)\,\sigma^{\otimes(d+1)}(dU),
+\]
+which is the law of $(R,U,N')$ stated in~(a). The values of $Z_2$ and $Z_3$ are computed in
+Sections~\ref{sec:plane} and~\ref{sec:space}: $Z_2=3/\pi$ and $Z_3=8\pi/35$, so $I_{2,0}=1/\pi$ and $I_{3,0}=16\pi/35$.
+\end{proof}
+
+\begin{remark}\label{rem:BP}
+Lemma~\ref{lem:jacobian} is the ideal, or horospherical, analogue of the case $k=0$ of the hyperbolic
+Blaschke--Petkantschin formula of D'Achille and Th\"ale~\cite[Proposition~4.1]{DT}, in its directional
+form~\cite[(4.5)]{DT}. That case is contained in Chapron's thesis~\cite[Proposition~2.1.1]{ChT}, as noted
+in~\cite[Remark~4.2(ii)]{DT}. See also Chapron's local Blaschke--Petkantschin formula~\cite[Proposition~1.1]{Ch} and
+the transformation formulas of Calka, Chapron and Enriquez~\cite{CCE}. In~\cite[(4.5)]{DT} with $k=0$, $d+1$ points
+of $\HH^d$ are written through their circumcentre $y$, their circumradius $\hat r$ and their directions
+$u_0,\dots,u_d\in S_y$ seen from $y$. The angular factor is $d!$ times the Euclidean volume of the simplex with
+vertices $u_i$, that is $D(U)$ once $T_y$ is identified with $\R^d$, and the radial factor is
+$\sinh^{(d-1)(d+1)}\hat r$. With the Mecke equation, this change of variables shows that at every positive intensity the
+directions from a typical Poisson--Voronoi vertex to its $d+1$ nuclei have density proportional to $D$ and are
+independent of the circumradius. For the Poisson process of intensity $\lambda^{d-1}$ used in the proof
+of~\cite[Proposition~4.4]{DCELU}, the circumradius $\hat r$ has density proportional to
+$\sinh^{d^2-1}(\hat r)\exp(-\lambda^{d-1}\vol(B(\hat r)))$, where $B(\hat r)$ is a ball of radius $\hat r$. The substitution
+$s=\frac{c_d}{d-1}\lambda^{d-1}e^{(d-1)\hat r}$ turns it into a density proportional to $s^de^{-s}$ as
+$\lambda\to0$~\cite[(4.11) and the proof of Proposition~4.4]{DCELU}. In Lemma~\ref{lem:jacobian} the angular factor is
+the same, the radial factor is $(mr)^d$, and the void probability $e^{-r}$ turns it into $r^de^{-r}$. So the frame
+law and the independence in Theorem~\ref{thm:main}(a) are the ideal counterpart of this structure at positive
+intensity. The Euclidean analogue is Miles' theorem on the typical Poisson--Delaunay simplex: its circumradius is
+independent of its shape, and the directions of its vertices from the circumcentre have density proportional to the
+volume of the simplex they span; see~\cite[Sections~4.3 and~4.4]{Mo}.
+\end{remark}
+
+\section{Edges}\label{sec:edges}
+
+We work under $\Pp^0$ with the notation of Theorem~\ref{thm:main}. Fix $i$ and write $c=c_i$, $n=n_i$. Let
+$\gamma(t)=\exp_o(tn)=(\cosh t,\sinh t\,n)$ for $t\in\R$. For a nucleus $(\theta,r)$ of $N'$ put $a=n\cdot\theta$.
+Its arrival time on the ray $\gamma$ is
+\begin{equation}\label{eq:tau}
+\tau(\theta,r)=\inf\bigl\{t\ge0:\sep(\gamma(t),(\theta,r))\le R(\cosh t-c\sinh t)^m\bigr\}\in(0,\infty],
+\end{equation}
+with $\inf\emptyset=\infty$. Let $L_i=\inf\{\tau(\theta,r):(\theta,r)\in N'\}$.
+
+\begin{lemma}\label{lem:edges}
+$\Pp^0$-almost surely the following hold for each $i$.
+\begin{enumerate}
+\item[(a)] A nucleus $(\theta,r)$ of $N'$ has $\tau(\theta,r)\le t$ if and only if $r\le R\,h_i(\theta,t)^m$, with $h_i$
+as in~\eqref{eq:H}.
+\item[(b)] The intersection of the cells of the nuclei $(u_j,R)$, $j\ne i$, is $\gamma([0,L_i])$, and $0<L_i<\infty$.
+\item[(c)] Exactly one nucleus of $N'$ has arrival time $L_i$, and $\gamma(L_i)$ is a vertex. The edges at $o$ are the
+segments $\gamma([0,L_i])$, $i=0,\dots,d$, and the neighbours of $o$ are the points $\gamma(L_i)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+A point $x$ has equal separation from $(u_j,R)$ and $(u_l,R)$ if and only if $x'\cdot(u_j-u_l)=0$, by~\eqref{eq:sep}.
+The points $u_j$, $j\ne i$, are affinely independent and lie on the hyperplane $\{y:n\cdot y=c\}$, so their
+differences span $n^\perp$. Hence the points of $\HH^d$ at equal separation from all $(u_j,R)$, $j\ne i$, are the
+points $\gamma(t)$, $t\in\R$, and there this separation is $R(\cosh t-c\sinh t)^m$. The separation of $\gamma(t)$
+from $(u_i,R)$ is $R(\cosh t-(n\cdot u_i)\sinh t)^m$. As $n\cdot u_i<c$, it is larger for $t>0$ and smaller for $t<0$.
+
+(a) Put $z=\tanh t$. Dividing by $\cosh^mt$, a nucleus $(\theta,r)$ is at most as far from $\gamma(t)$, $t\ge0$, as
+the nuclei $(u_j,R)$, $j\ne i$, if and only if $r/R\le\phi(z)^m$ with $\phi(z)=(1-cz)/(1-az)=h_i(\theta,t)$. We have
+$\phi(0)=1<r/R$ and $\phi'(z)=(a-c)/(1-az)^2$. If $a\le c$ then $\phi\le1$ on $[0,1)$, the condition never holds and
+$\tau=\infty$. If $a>c$ then $\phi$ is strictly increasing, so the set of $t\ge0$ where the condition holds is
+$[\tau,\infty)$. This proves~(a), and also $\tau>0$.
+
+(b) By the first paragraph and~(a), the intersection of the $d$ cells is the set of $\gamma(t)$ with $0\le t\le
+\tau(\theta,r)$ for all $(\theta,r)\in N'$, that is, $\gamma([0,L_i])$ (with $\gamma([0,\infty))$ if $L_i=\infty$). For
+$T>0$, a nucleus with $\tau\le T$ has $r\le R\,\phi(\tanh T)^m\le R\,e^{2mT}$, because $\phi(z)\le(1+z)/(1-z)$. Only
+finitely many nuclei satisfy this, so the infimum $L_i$ is a minimum when it is finite, and $L_i>0$. Given $(R,U)$,
+$N'$ is Poisson, so by~(a)
+\[
+\Pp^0(L_i>t\mid R,U)=\exp\Bigl(-R\int_{\Sph^{d-1}}\bigl(h_i(\theta,t)^m-1\bigr)_+\sigma(d\theta)\Bigr).
+\]
+Let $t\to\infty$. For $n\cdot\theta>c$, $h_i(\theta,t)$ increases to $(1-c)/(1-n\cdot\theta)$. Almost surely $c<1$,
+and the density $\rho_d$ of $a=n\cdot\theta$ in~\eqref{eq:pd} is of order $(1-a)^{(d-3)/2}$ near $a=1$. By monotone
+convergence the integral tends to $\int_c^1\bigl[((1-c)/(1-a))^m-1\bigr]\rho_d(a)\,da=\infty$, since
+$(1-a)^{-m+(d-3)/2}=(1-a)^{-(d+1)/2}$ is not integrable at $1$. So $L_i<\infty$ almost surely.
+
+(c) Given $(R,U)$, for fixed $\theta$ with $n\cdot\theta>c$ the map $r\mapsto\tau(\theta,r)$ is strictly increasing
+where it is finite. By the multivariate Mecke equation~\cite[Corollary~3.2.3]{SW} the expected number of pairs of distinct nuclei of $N'$ with the same finite
+arrival time is zero. So exactly one nucleus arrives at time $L_i$. The point $\gamma(L_i)$ is at equal separation from
+this nucleus and from the $d$ nuclei $(u_j,R)$, $j\ne i$, and all other nuclei are strictly farther. So it lies in
+exactly $d+1$ cells and, by normality, it is a vertex. An edge containing $o$ is the intersection of $d$ cells
+containing $o$, hence of the cells of all nuclei at $o$ but one, say $(u_i,R)$; by~(b) it is $\gamma([0,L_i])$.
+Conversely each $\gamma([0,L_i])$ is a nondegenerate segment and the intersection of $d$ cells, hence an edge by
+normality. Its endpoints are $o$ and $\gamma(L_i)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(b)]
+By Lemma~\ref{lem:edges}, the neighbours are the points $\gamma(L_i)=\exp_o(L_in_i)$ with $0<L_i<\infty$, and $L_i>t_i$
+if and only if no nucleus of $N'$ has $\tau\le t_i$ on the ray $i$. By Lemma~\ref{lem:edges}(a), the event
+$\{L_i>t_i\text{ for all }i\}$ is the event that $N'$ has no point in
+\[
+Q(t)=\bigcup_{i=0}^d\bigl\{(\theta,r):R<r\le R\,h_i(\theta,t_i)^m\bigr\}
+=\Bigl\{(\theta,r):R<r\le R\max_ih_i(\theta,t_i)^m\Bigr\}.
+\]
+Given $(R,U)$, the intensity measure of $N'$ gives $Q(t)$ the mass
+$\int R\bigl(\max\{1,\max_ih_i(\theta,t_i)^m\}-1\bigr)\sigma(d\theta)=R(H(U,t)-1)$. This proves the first formula
+in~\eqref{eq:survival}. By part~(a), $R$ is independent of $U$ with density $r^de^{-r}/d!$, and
+$\int_0^\infty e^{-r(H-1)}r^de^{-r}\,dr/d!=H^{-(d+1)}$.
+\end{proof}
+
+For one edge, with $t_j=0$ for $j\ne i$, the survival function depends on $U$ only through $c_i$:
+\begin{equation}\label{eq:oneedge}
+\Pp^0(L_i>t\mid U)=\Bigl[1+\int_{c_i}^1\Bigl(\Bigl(\frac{1-c_i\tanh t}{1-a\tanh t}\Bigr)^m-1\Bigr)\rho_d(a)\,da\Bigr]^{-(d+1)} .
+\end{equation}
+The next identity holds in every dimension. For an edge from $x$ to $y$, the support $c_{x\to y}$ was defined before
+Theorem~\ref{thm:space}.
+
+\begin{lemma}\label{lem:artanh}
+Almost surely, for every edge with endpoints $x$ and $y$,
+\[
+c_{y\to x}=\frac{\tanh d(x,y)-c_{x\to y}}{1-c_{x\to y}\tanh d(x,y)},\qquad d(x,y)=\artanh c_{x\to y}+\artanh c_{y\to x}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\xi_1,\dots,\xi_d$ be the nuclei whose cells contain the edge. They have a common separation $\rho^m$ from $x$,
+and by Lemma~\ref{lem:edges} (applied at every vertex through~\eqref{eq:palm}) the edge is a geodesic segment from $x$
+along which these $d$ separations stay equal. Move $x$ to $o$ by an isometry (Corollary~\ref{cor:action}(a)). Then
+$\xi_j=\rho(1,u_j)$, $y=\gamma(L)$ with $\gamma(t)=(\cosh t,\sinh t\,n)$, $L=d(x,y)$, and $n\cdot u_j=c=c_{x\to y}$ for
+all $j$. Put $z=\tanh L$. The direction at $y$ toward $x$ is $e'=-\gamma'(L)=-(\sinh L,\cosh L\,n)\in S_y$.
+By~\eqref{eq:decomp} the direction of $\xi_j$ seen from $y$ is $w=\xi_j/\rho'-y$ with
+$\rho'=-\ip y{\xi_j}=\rho(\cosh L-c\sinh L)$. Since $\ip{e'}y=0$,
+\[
+c_{y\to x}=\ip{e'}w=\frac{\ip{e'}{\xi_j}}{\rho'}=\frac{\sinh L-c\cosh L}{\cosh L-c\sinh L}=\frac{z-c}{1-cz}.
+\]
+With $c'=c_{y\to x}$ this gives $1+c'=(1-c)(1+z)/(1-cz)$ and $1-c'=(1+c)(1-z)/(1-cz)$, so
+$\frac{1+c'}{1-c'}=\frac{1-c}{1+c}\,e^{2L}$. Taking logarithms, $2\artanh c'=-2\artanh c+2L$.
+\end{proof}
+
+\section{The plane}\label{sec:plane}
+
+\begin{proof}[Proof of Theorem~\ref{thm:plane}]
+Let $d=2$, so $m=1$. The facet opposite $u_i$ is the chord through $u_j$ and $u_k$, $\{i,j,k\}=\{0,1,2\}$, and the
+cap $\{\theta:n_i\cdot\theta>c_i\}$ is the open arc between $u_j$ and $u_k$ that does not contain $u_i$. Its length is
+$2\alpha_i$, its midpoint is $n_i$, and $c_i=\cos\alpha_i$; if the arc is longer than a half-circle then $c_i<0$. The
+three arcs are disjoint and fill the circle up to three points, so $\alpha_0+\alpha_1+\alpha_2=\pi$. The arcs $i$ and
+$j$ meet at $u_k$, so the angle between their midpoints $n_i$ and $n_j$ is $\alpha_i+\alpha_j=\pi-\alpha_k$; by
+Theorem~\ref{thm:main}(b) this is the angle between the edges $i$ and $j$.
+
+Outside the cap $i$ we have $n_i\cdot\theta\le c_i$ and so $h_i\le1$. Since the caps are disjoint,
+$\max\{1,\max_ih_i\}-1=\sum_i(h_i-1)_+$, and $H(U,t)=1+\sum_iA_i$ with
+\[
+A_i=\frac1{2\pi}\int_{-\alpha_i}^{\alpha_i}\Bigl(\frac{\cosh t_i-\cos\alpha_i\sinh t_i}{\cosh t_i-\cos\varphi\sinh t_i}-1\Bigr)d\varphi,
+\]
+where $\varphi$ is the angle from $n_i$. The substitution $w=\tan(\varphi/2)$ gives $\cosh t-\cos\varphi\sinh
+t=(e^{-t}+e^tw^2)/(1+w^2)$ and $d\varphi=2\,dw/(1+w^2)$, so
+\[
+\int_{-\alpha}^{\alpha}\frac{d\varphi}{\cosh t-\cos\varphi\sinh t}=\int_{-\tan(\alpha/2)}^{\tan(\alpha/2)}\frac{2\,dw}{e^{-t}+e^tw^2}
+=4\arctan\bigl(e^t\tan\tfrac\alpha2\bigr).
+\]
+Hence $A_i=A(t_i,\alpha_i)$ and~\eqref{eq:plane} follows from~\eqref{eq:survival}. The regions
+$\{(\theta,r):R<r\le R\,h_i(\theta,t_i)\}$ are disjoint, so given $(R,U)$ the events $\{L_i>t_i\}$ are void events of a
+Poisson process on disjoint sets and are independent.
+
+The law of the half-gaps. If $u_0,u_1,u_2$ are independent with law $\sigma$, the three arcs between consecutive points,
+divided by $2\pi$, are uniform on the simplex. The arc opposite $u_i$ is determined by the labels, and the uniform law
+on the simplex is exchangeable, so $(\alpha_0,\alpha_1)$ is uniform on $\{\alpha_0,\alpha_1>0,\ \alpha_0+\alpha_1<\pi\}$,
+with density $2/\pi^2$. The inscribed angle at $u_i$ is $\alpha_i$, so the triangle has side lengths $2\sin\alpha_i$
+and area $2\sin\alpha_0\sin\alpha_1\sin\alpha_2$, and $D(U)=4\sin\alpha_0\sin\alpha_1\sin\alpha_2$. Next,
+\[
+\int_0^{\pi-\alpha}\sin\beta\,\sin(\alpha+\beta)\,d\beta=\frac12\int_0^{\pi-\alpha}\bigl(\cos\alpha-\cos(\alpha+2\beta)\bigr)d\beta
+=\frac{(\pi-\alpha)\cos\alpha+\sin\alpha}2,
+\]
+and integration by parts gives $\int_0^\pi\sin\alpha[(\pi-\alpha)\cos\alpha+\sin\alpha]\,d\alpha=\frac\pi4+\frac\pi2=\frac{3\pi}4$.
+Hence $Z_2=\E D=\frac2{\pi^2}\cdot4\cdot\frac12\cdot\frac{3\pi}4=\frac3\pi$, the density of $(\alpha_0,\alpha_1)$ under
+$D/Z_2$ is $\frac{2}{\pi^2}\cdot\frac{4}{Z_2}\sin\alpha_0\sin\alpha_1\sin\alpha_2=\frac8{3\pi}\sin\alpha_0\sin\alpha_1\sin(\alpha_0+\alpha_1)$,
+and the marginal of $\alpha_0$ is~\eqref{eq:halfgap}. By exchangeability each $\alpha_i$ has this law.
+\end{proof}
+
+\section{Facet supports and dimension three}\label{sec:space}
+
+For $d\ge3$ and $n\in\Sph^{d-1}$ let $S(n^\perp)$ be the unit sphere of $n^\perp$, with area measure $A_n$, and let
+$A$ be the area measure of $\Sph^{d-1}$. For $c\in(-1,1)$ put $b=\sqrt{1-c^2}$, and for $v_1,\dots,v_d\in S(n^\perp)$
+let
+\[
+\Psi(n,c,v)=(cn+bv_1,\dots,cn+bv_d)\in(\Sph^{d-1})^d,\qquad\Delta(v)=\bigl|\det[(1,y_j^{\mathsf T})]_{j=1,\dots,d}\bigr|,
+\]
+where $y_j\in\R^{d-1}$ are the coordinates of $v_j$ in an orthonormal basis of $n^\perp$. So $\Psi$ lists $d$ points
+on the hyperplane $\{n\cdot y=c\}$, and $\Delta(v)$ does not depend on the basis.
+
+The next lemma decomposes $d$ points of the sphere by the hyperplane through them. It is a
+Blaschke--Petkantschin-type formula, and we include a proof for completeness.
+
+\begin{lemma}\label{lem:sphericalBP}
+Let $d\ge3$. For every measurable $F\ge0$ on $(\Sph^{d-1})^d$,
+\[
+\int F\prod_{j=1}^dA(du_j)=\frac12\int_{\Sph^{d-1}}A(dn)\int_{-1}^1dc\int\prod_{j=1}^dA_n(dv_j)\;b^{d^2-2d-1}\Delta(v)\,
+F(\Psi(n,c,v)).
+\]
+\end{lemma}
+
+\begin{proof}
+Almost every $d$-tuple of points of $\Sph^{d-1}$ is affinely independent and lies on exactly one hyperplane, which
+meets the sphere in a sphere of positive radius. Writing the hyperplane as $\{n\cdot y=c\}$ with $|n|=1$ leaves two
+choices, $(n,c)$ and $(-n,-c)$, and then $v_j=(u_j-cn)/b$. So $\Psi$ is two-to-one onto a set of full measure, and it
+remains to compute its Jacobian. Near a point $(n_0,c_0,v)$ choose a smooth orthonormal frame $f_1(n),\dots,f_{d-1}(n)$
+of $n^\perp$ and write $v_j=\sum_ky_{jk}f_k(n)$ with $y_j\in\Sph^{d-2}$; then $A_n(dv_j)$ is the area measure of
+$y_j$, and the variables are $(y_1,\dots,y_d)$ and $(n,c)$.
+
+At $u_j=cn+bv_j$ split $T_{u_j}\Sph^{d-1}$ orthogonally into the tangent space of the small sphere
+$\{u\in\Sph^{d-1}:n\cdot u=c\}$, of dimension $d-2$, and the line spanned by the unit vector $e_j=(n-cu_j)/b$. Indeed
+$|n-cu_j|^2=1-2c^2+c^2=b^2$, $e_j\cdot u_j=0$, and $e_j$ is orthogonal to every vector orthogonal to $n$ and $u_j$.
+\begin{itemize}
+\item A change of $y_j$ alone moves $u_j$ by $b\,dv_j$, a tangent vector of the small sphere, and does not move $u_k$
+for $k\ne j$. In orthonormal coordinates this block is $b$ times the identity of size $d-2$.
+\item For any change of $(n,c)$, differentiating $n\cdot u_j=c$ gives $n\cdot du_j=dc-u_j\cdot dn=dc-b\,v_j\cdot dn$,
+since $dn\perp n$; and $u_j\cdot du_j=0$. So
+\[
+e_j\cdot du_j=\frac{n\cdot du_j-c\,u_j\cdot du_j}b=\frac{dc-b\,v_j\cdot dn}b ,
+\]
+which depends on $(dn,dc)$ only.
+\end{itemize}
+Order the target coordinates as the small-sphere components of all $du_j$, then the components $e_j\cdot du_j$; order
+the variables as $(y_1,\dots,y_d)$, then $(n,c)$. The differential is block triangular. The first diagonal block has
+determinant $b^{d(d-2)}$. The second is the $d\times d$ matrix $W$ with rows $(-y_j^{\mathsf T},1/b)$, where $dn$ is
+written in the basis $f_k(n)$. Factoring $1/b$ out of the last column and changing the sign of the other $d-1$ columns,
+$|\det W|=\Delta(v)/b$. The Jacobian is $b^{d(d-2)}\Delta(v)/b=b^{d^2-2d-1}\Delta(v)$. The factor $\frac12$ accounts for
+the two choices of $(n,c)$.
+\end{proof}
+
+\begin{proposition}\label{prop:c}
+Let $d\ge2$ and let $U$ have density $D/Z_d$ with respect to $\sigma^{\otimes(d+1)}$. Then $c_0$ has the density $p_d$
+of~\eqref{eq:pd}, and
+\begin{equation}\label{eq:Zd}
+Z_d=\frac{\omega_{d-2}^{\,d}}{\omega_{d-1}^{\,d-1}}\cdot\frac{d!}{(d-1)^{d-1}}\int_{-1}^1(1-c^2)^{(d-2)(d+1)/2}g_d(c)\,dc .
+\end{equation}
+For $d=3$, $q_0=(1-c_0)/2$ has the $\mathrm{Beta}(3,5)$ law and $Z_3=8\pi/35$. For $d=2$, $Z_2=3/\pi$.
+\end{proposition}
+
+\begin{proof}
+Let $d\ge3$. Write $u_j=cn+bv_j$ for $j=1,\dots,d$ as in Lemma~\ref{lem:sphericalBP}. The Euclidean volume of the
+simplex $\mathrm{conv}\,U$ is $\frac1d$ times the $(d-1)$-volume of the facet $\mathrm{conv}\{u_1,\dots,u_d\}$ times the
+distance $|c-n\cdot u_0|$ from $u_0$ to the hyperplane. The facet is the image of $\mathrm{conv}\{y_1,\dots,y_d\}$
+under a similarity of ratio $b$, so its volume is $b^{d-1}\Delta(v)/(d-1)!$. Hence
+\begin{equation}\label{eq:Dfactor}
+D(U)=d!\cdot\frac1d\cdot\frac{b^{d-1}\Delta(v)}{(d-1)!}\,|c-n\cdot u_0|=b^{d-1}\Delta(v)\,|c-n\cdot u_0| .
+\end{equation}
+Of the two representations $(n,c)$ and $(-n,-c)$, exactly one has $n\cdot u_0<c$, for almost every $u_0$; it is
+$(n_0,c_0)$. Both representations give the same $D$, and the Jacobian of Lemma~\ref{lem:sphericalBP} is even in $(n,c)$.
+So for bounded measurable $\phi$, with $\sigma=A/\omega_{d-1}$,
+\begin{multline*}
+\int\phi(c_0)D\,d\sigma^{\otimes(d+1)}=\omega_{d-1}^{-(d+1)}\int A(du_0)\int A(dn)\int_{-1}^1dc\\
+\times\int\prod_jA_n(dv_j)\,
+\phi(c)\,b^{d^2-2d-1}\Delta(v)\,b^{d-1}\Delta(v)\,(c-n\cdot u_0)_+ .
+\end{multline*}
+Here $\int A(du_0)(c-n\cdot u_0)_+=\omega_{d-1}g_d(c)$, since $n\cdot u_0$ has density $\rho_d$ under
+$\sigma$, and $\int A(dn)=\omega_{d-1}$. If $y_1,\dots,y_d$ are independent and uniform on $\Sph^{d-2}$, the rows
+$Y_j=(1,y_j^{\mathsf T})$ are independent with $\E Y_j^{\mathsf T}Y_j=\mathrm{diag}(1,\frac1{d-1}I_{d-1})$. Expanding the
+determinant,
+\[
+\E\Delta^2=\sum_{\pi,\pi'}\mathrm{sgn}(\pi)\,\mathrm{sgn}(\pi')\prod_j\E\bigl[Y_{j\pi(j)}Y_{j\pi'(j)}\bigr]=d!\,\det\mathrm{diag}\bigl(1,\tfrac1{d-1}I_{d-1}\bigr)=\frac{d!}{(d-1)^{d-1}},
+\]
+so $\int\prod_jA_n(dv_j)\Delta(v)^2=\omega_{d-2}^d\,d!/(d-1)^{d-1}$. As $(d^2-2d-1)+(d-1)=(d-2)(d+1)$, we get
+\[
+\int\phi(c_0)D\,d\sigma^{\otimes(d+1)}=\frac{\omega_{d-2}^{\,d}}{\omega_{d-1}^{\,d-1}}\cdot\frac{d!}{(d-1)^{d-1}}\int_{-1}^1\phi(c)\,(1-c^2)^{(d-2)(d+1)/2}g_d(c)\,dc .
+\]
+With $\phi=1$ this is~\eqref{eq:Zd}; dividing by $Z_d$ gives the density $p_d$.
+
+For $d=3$, $\rho_3=\frac12$ on $(-1,1)$, so $g_3(c)=(1+c)^2/4$ and $p_3(c)\propto(1-c^2)^2(1+c)^2=(1-c)^2(1+c)^4$.
+With $c=1-2q$ this is proportional to $q^2(1-q)^4$, the $\mathrm{Beta}(3,5)$ density, whose normalizing constant is
+$1/B(3,5)=105$. Also $\int_{-1}^1(1-c)^2(1+c)^4\,dc=2^7B(3,5)=128/105$, so~\eqref{eq:Zd} gives
+$Z_3=\frac{(2\pi)^3}{(4\pi)^2}\cdot\frac64\cdot\frac{32}{105}=\frac{8\pi}{35}$.
+
+For $d=2$, Section~\ref{sec:plane} gives $Z_2=3/\pi$ and the density~\eqref{eq:halfgap} of $\alpha_0$, with
+$c_0=\cos\alpha_0$. Since $\rho_2(a)=1/(\pi\sqrt{1-a^2})$, the substitution $a=\cos\beta$ gives
+$g_2(\cos\alpha)=\frac1\pi\int_\alpha^\pi(\cos\alpha-\cos\beta)\,d\beta=\frac{(\pi-\alpha)\cos\alpha+\sin\alpha}\pi$.
+So $p_2(\cos\alpha)\sin\alpha=f(\alpha)$, which is the claim for $d=2$, and~\eqref{eq:Zd} reads
+$Z_2=\frac{2^2}{2\pi}\cdot2\cdot\frac34=\frac3\pi$, with $\omega_0=2$.
+\end{proof}
+
+\begin{remark}\label{rem:Zd}
+The constant $Z_d$ is known in closed form. By the spherical simplex moment formula~\cite[Theorem~8.2.3]{SW}, as used
+in~\cite[proof of Proposition~4.1]{DT}, $\int D\,d\sigma^{\otimes(d+1)}=A_{d,d}/\omega_{d-1}^{d+1}$, where $A_{d,q}$ is
+the constant of~\cite[(1.1)]{DT} (whose $\omega_k$ is our $\omega_{k-1}$). With $\omega_k=2\pi^{(k+1)/2}/\Gamma(\frac{k+1}2)$
+this reads
+\[
+Z_d=\frac{\Gamma(\frac{d^2+1}2)\,\Gamma(\frac d2)^{d+1}}{\sqrt\pi\,\Gamma(\frac{d^2}2)\,\Gamma(\frac{d+1}2)^d},
+\]
+and~\eqref{eq:intensity} becomes~\cite[Corollary~2.1]{DT} with $k=0$. With
+$\mathrm{IDV}_d=2\sqrt\pi\,\Gamma(\frac{d+1}2)^d\Gamma(\frac{d^2}2)/\bigl(((d-1)\Gamma(\frac d2))^{d+1}\Gamma(\frac{d^2-1}2)\bigr)$
+from~\cite[(4.13)]{DCELU},
+\[
+\frac{(d-1)^dZ_d}{d+1}\,\mathrm{IDV}_d=\frac{2\,\Gamma(\frac{d^2+1}2)}{(d^2-1)\,\Gamma(\frac{d^2-1}2)}=1,
+\]
+which is the identity $I_{d,0}=1/\mathrm{IDV}_d$ of~\cite[Theorem~4.7]{DCELU}. Formula~\eqref{eq:Zd} is a
+one-dimensional integral for the same constant, obtained as a by-product of the proof of Proposition~\ref{prop:c}.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:space}]
+Let $d=3$. By Theorem~\ref{thm:main}(a) and Proposition~\ref{prop:c}, $q_i\sim\mathrm{Beta}(3,5)$; by exchangeability
+this holds for every $i$. In~\eqref{eq:oneedge}, $\rho_3=\frac12$ and $m=2$. With $z=\tanh t$,
+\[
+\int_c^1\frac{da}{(1-az)^2}=\frac1z\Bigl[\frac1{1-az}\Bigr]_c^1=\frac{1-c}{(1-z)(1-cz)},
+\]
+so
+\[
+\frac12\int_c^1\Bigl(\Bigl(\frac{1-cz}{1-az}\Bigr)^2-1\Bigr)da=\frac{1-c}2\Bigl(\frac{1-cz}{1-z}-1\Bigr)=\frac{(1-c)^2z}{2(1-z)}=q^2(e^{2t}-1),
+\]
+because $z/(1-z)=\sinh t\,e^t=(e^{2t}-1)/2$. This proves~\eqref{eq:space}.
+
+By Lemma~\ref{lem:artanh} with $c=1-2q_i$ and $c'=1-2v_i$, we have $\artanh c=\frac12\log\frac{1-q_i}{q_i}$, which gives the formula
+for $L_i$, and $\frac{1-v_i}{v_i}=\frac{q_i}{1-q_i}e^{2L_i}$, that is, $v_i=(1-q_i)/(1+q_i(e^{2L_i}-1))$. Given $q=q_i$
+this is a decreasing function of $L_i$ with values in $(0,1-q)$. For $0<y<1-q$, $v_i\le y$ if and only if
+$e^{2L_i}-1\ge(1-q-y)/(qy)$, so by~\eqref{eq:space}
+\[
+\Pp^0(v_i\le y\mid q_i=q)=\Bigl[1+\frac{q(1-q-y)}y\Bigr]^{-4}=\Bigl[\frac y{(1-q)(q+y)}\Bigr]^4,
+\]
+since $y+q(1-q-y)=(1-q)(q+y)$. Differentiating in $y$ gives the conditional density $4qy^3/((1-q)^4(q+y)^5)$.
+Multiplying by $105q^2(1-q)^4$ gives~\eqref{eq:qv}. As a check, in the variables $s=q+v$ and $w=q/(q+v)$, with Jacobian
+$s$, the density~\eqref{eq:qv} becomes $3s^2\cdot140\,w^3(1-w)^3$: $s$ and $w$ are independent with laws $\mathrm{Beta}(3,1)$
+and $\mathrm{Beta}(4,4)$, and the total mass is one.
+
+The density~\eqref{eq:qv} is symmetric, so $\E^0\log\frac{1-q_i}{q_i}=\E^0\log\frac{1-v_i}{v_i}$; both are finite. Hence
+$\E^0L_i=\E\log\frac{1-q}q$ for $q\sim\mathrm{Beta}(3,5)$. Differentiating $\log B(a,b)$ in $a$ and in $b$ gives
+$\E\log q=\psi(3)-\psi(8)$ and $\E\log(1-q)=\psi(5)-\psi(8)$, where $\psi=\Gamma'/\Gamma$. Since
+$\psi(x+1)=\psi(x)+1/x$, $\E^0L_i=\psi(5)-\psi(3)=\frac13+\frac14=\frac7{12}$.
+\end{proof}
+
+\begin{proposition}\label{prop:dependent}
+Let $d\ge3$. With positive $\Pp^0$-probability, $U$ is such that for all $i\ne j$ and all $t_i,t_j>0$,
+\[
+\Pp^0(L_i>t_i,\ L_j>t_j\mid R,U)>\Pp^0(L_i>t_i\mid R,U)\,\Pp^0(L_j>t_j\mid R,U).
+\]
+In particular the edge lengths are not conditionally independent given $(R,U)$.
+\end{proposition}
+
+\begin{proof}
+Let $U$ be the vertex set of a regular simplex inscribed in $\Sph^{d-1}$. Then $\sum_ku_k=0$, so $n_i=-u_i$ and
+$c_i=1/d$. For $i\ne j$ let $w=-(u_i+u_j)/|u_i+u_j|$. As $u_i\cdot u_j=-1/d$, we have $|u_i+u_j|^2=2(d-1)/d$ and
+$n_i\cdot w=n_j\cdot w=\sqrt{(d-1)/(2d)}$, which exceeds $1/d$ for $d\ge3$. So the open caps $\{n_i\cdot\theta>c_i\}$
+and $\{n_j\cdot\theta>c_j\}$ meet. These strict inequalities at $w$ persist for all $U$ in a neighbourhood of the regular
+simplex, and this neighbourhood has positive probability, since $D>0$ there. Let $Q_i=\{(\theta,r):R<r\le R\,h_i(\theta,t_i)^m\}$ and define $Q_j$ in the same way; by Lemma~\ref{lem:edges}(a), $L_i>t_i$
+if and only if $N'$ has no point in $Q_i$. On the intersection of the caps $h_i,h_j>1$, so
+$Q_i\cap Q_j$ contains $\{(\theta,r):\theta\text{ in both caps},\ R<r<R\min(h_i,h_j)^m\}$, a set of positive measure.
+Given $(R,U)$ the left side is $\exp(-\mu(Q_i\cup Q_j))$ and the right side is $\exp(-\mu(Q_i)-\mu(Q_j))$, where $\mu$
+is the intensity measure of $N'$; they differ because $\mu(Q_i\cap Q_j)>0$.
+\end{proof}
+
+In the plane the caps are disjoint (for the equilateral triangle $\sqrt{(d-1)/(2d)}=1/d$), which is the source of the
+conditional independence in Theorem~\ref{thm:plane}.
+
+\begin{remark}\label{rem:dependentU}
+Given $U$ alone the lengths are dependent in every dimension $d\ge2$: for $i\ne j$ and $t_i,t_j>0$,
+$\Pp^0(L_i>t_i,\ L_j>t_j\mid U)>\Pp^0(L_i>t_i\mid U)\,\Pp^0(L_j>t_j\mid U)$. Indeed, with $Q_i,Q_j$ and $\mu$ as in the
+proof of Proposition~\ref{prop:dependent}, put $a=\mu(Q_i)/R$, $b=\mu(Q_j)/R$ and $e=\mu(Q_i\cap Q_j)/R$; these depend
+only on $U$ and $t$, and $a,b>0$ because $h_i>1$ on the cap $\{n_i\cdot\theta>c_i\}$, which has positive measure. By
+Theorem~\ref{thm:main}, $R$ is independent of $U$ and has a density, and the left side equals
+$\E e^{-R(a+b-e)}\ge\E\bigl[e^{-aR}e^{-bR}\bigr]$. If $R'$ is an independent copy of $R$, then
+$\E[e^{-aR}e^{-bR}]-\E e^{-aR}\,\E e^{-bR}=\frac12\E\bigl[(e^{-aR}-e^{-aR'})(e^{-bR}-e^{-bR'})\bigr]>0$, since both
+factors have the same sign and are nonzero when $R\ne R'$, which holds almost surely. This is Chebyshev's association
+inequality for two decreasing functions of $R$.
+\end{remark}
+
+\section{Mean edge length}\label{sec:mean}
+
+Let $I_{d,1}$ and $\tilde I_{d,1}$ be the counting and the length intensities of the edges of
+$\cV_d$~\cite[(4.6)]{DCELU}. By~\cite[Proposition~4.2]{DCELU}, $\tilde I_{d,1}/I_{d,1}$ is the mean length of the
+typical edge. Let $I$ be uniform on $\{0,\dots,d\}$ and independent of everything else.
+
+\begin{proposition}\label{prop:transport}
+\begin{enumerate}
+\item[(a)] $(d+1)I_{d,0}=2I_{d,1}$, and $L_I$ under $\Pp^0$ has the law of the length of the typical edge.
+\item[(b)] Let $c_I'=c_{y_I\to o}$ with $y_I=\exp_o(L_In_I)$. Under $\Pp^0$ the pairs $(c_I,c_I')$ and $(c_I',c_I)$
+have the same law.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Let $\mathrm{Cen}$ be the center function of the edges used in~\cite[Section~4.1]{DCELU}, and for measurable
+$\phi\ge0$ let $M=\sum_e\sum_{x}\phi(\ell(e))\,\delta_x\otimes\delta_{\mathrm{Cen}(e)}$, where $e$ runs over the edges,
+$x$ over the two endpoints of $e$, and $\ell(e)$ is the length. It satisfies the hypothesis of Lemma~\ref{lem:mtp}. By the
+refined Campbell theorem~\eqref{eq:palm}, $\E M(A\times\HH^d)=I_{d,0}\vol(A)\,\E^0\sum_i\phi(L_i)=(d+1)I_{d,0}\vol(A)\,
+\E^0\phi(L_I)$. By the refined Campbell theorem for edges, $\E M(\HH^d\times A)=2I_{d,1}\vol(A)\,\E^{e}\phi(\ell)$,
+where $\E^e$ is the Palm expectation of the typical edge. With $\phi=1$ Lemma~\ref{lem:mtp} gives $(d+1)I_{d,0}=2I_{d,1}$,
+and then $\E^0\phi(L_I)=\E^e\phi(\ell)$.
+
+(b) For measurable $\phi\ge0$ on $(-1,1)^2$ let $M=\sum\phi(c_{x\to y},c_{y\to x})\,\delta_x\otimes\delta_y$, the sum
+over ordered pairs $(x,y)$ of neighbours. Then $\E M(A\times\HH^d)=(d+1)I_{d,0}\vol(A)\,\E^0\phi(c_I,c_I')$. Exchanging
+the names of $x$ and $y$, $M(\HH^d\times A)=\sum_{y\in A}\sum_{x}\phi(c_{x\to y},c_{y\to x})$, whose mean is
+$(d+1)I_{d,0}\vol(A)\,\E^0\phi(c_I',c_I)$. Lemma~\ref{lem:mtp} gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mean}]
+By Theorem~\ref{thm:main}(a), $U$ has density $D/Z_d$, so Proposition~\ref{prop:c} gives the law $p_d$ of each $c_i$.
+By Lemma~\ref{lem:artanh}, $L_I=\artanh c_I+\artanh c_I'$. The function $\artanh c=\frac12\log\frac{1+c}{1-c}$ is
+integrable under $p_d$, since $p_d$ is bounded on $(-1,1)$ and the logarithm is integrable there. By
+Proposition~\ref{prop:transport}(b), $\artanh c_I'$ has the law of $\artanh c_I$, so
+$\E^0L_I=2\E^0\artanh c_I=\int\log\frac{1+c}{1-c}\,p_d(c)\,dc$. By Proposition~\ref{prop:transport}(a) this is the mean
+length of the typical edge, and $L_I$ has the law of that length.
+
+For $d=3$ the integral is $\E\log\frac{1-q}q=\frac7{12}$ with $q\sim\mathrm{Beta}(3,5)$, as in the proof of
+Theorem~\ref{thm:space}. For $d=2$, with $c=\cos\alpha$ and $\log\frac{1+c}{1-c}=2\log\cot\frac\alpha2$,
+the integral is $2\int_0^\pi f(\alpha)\,\ell(\alpha)\,d\alpha$ with $\ell(\alpha)=\log\cot\frac\alpha2$. Since
+$\ell(\pi-\alpha)=-\ell(\alpha)$ and $f(\alpha)-f(\pi-\alpha)=\frac4{3\pi}\sin\alpha\,[(\pi-\alpha)\cos\alpha+\alpha\cos\alpha]
+=\frac43\sin\alpha\cos\alpha$,
+\[
+2\int_0^\pi f\ell\,d\alpha=2\int_0^{\pi/2}\bigl(f(\alpha)-f(\pi-\alpha)\bigr)\ell(\alpha)\,d\alpha
+=\frac43\int_0^\pi\sin\alpha\cos\alpha\,\ell(\alpha)\,d\alpha .
+\]
+Integrate by parts with the primitive $\frac12\sin^2\alpha$ of $\sin\alpha\cos\alpha$ and $\ell'(\alpha)=-1/\sin\alpha$.
+The boundary terms vanish, so the last integral is $\frac12\int_0^\pi\sin\alpha\,d\alpha=1$, and the mean is $\frac43$.
+\end{proof}
+
+In the plane the mean can also be computed directly from~\eqref{eq:plane}, without
+Proposition~\ref{prop:transport}(b): by~\eqref{eq:plane} with two thresholds equal to zero and by~\eqref{eq:halfgap},
+\[
+\E^0L_0=\int_0^\pi f(\alpha)\int_0^\infty\bigl(1+A(t,\alpha)\bigr)^{-3}\,dt\,d\alpha .
+\]
+Numerical quadrature gives $1.3333333333333$ (Section~\ref{sec:num}). In dimension three the formula for $L_i$ in
+Theorem~\ref{thm:space} and the symmetry of~\eqref{eq:qv} give $7/12$ without Proposition~\ref{prop:transport}(b).
+
+\section{A numerical illustration}\label{sec:num}
+
+This section is not used in the proofs. The script \texttt{analytic.py} checks the identities of the proofs with sympy
+and by quadrature. The Jacobian of Lemma~\ref{lem:jacobian} is checked by finite differences at points other than $o$
+for $d=2,3$, and the Jacobian of Lemma~\ref{lem:sphericalBP} symbolically for $d=3$ and by finite differences for
+$d=3,4,5$. The Monte Carlo moments of $q_0$ under $D/Z_3$ from $10^6$ tuples are $\E q_0=0.37486$, $\E q_0^2=0.16655$
+and $\E q_0^3=0.08324$, against $3/8$, $1/6$ and $1/12$ for $\mathrm{Beta}(3,5)$. The direct quadrature
+of $\E^0L_0$ in the plane gives $1.3333333333333$. Formula~\eqref{eq:mean} evaluated with 30 digits gives
+$0.352703189066825430461794098158$ for $d=4$ and $0.243939393939393939393939393939$ for $d=5$, which agree with the
+closed forms $524288/1486485$ and $161/660$ of~\cite[Corollary~2.4]{DT} to all digits shown. The integral~\eqref{eq:Zd}
+agrees with the closed form of $Z_d$ in Remark~\ref{rem:Zd} for $d=2,\dots,6$.
+
+The script \texttt{sim.py} simulates $\cV_d$ itself and does not use the Palm computation. It samples the corona
+process, written in the Klein coordinate $k$: by~\eqref{eq:xi} the separation of $x$ from $(\theta,r)$ is a monotone
+function of $r^{1/m}(1-k\cdot\theta)$, which is affine in $k$, so the vertices are the lower facets of the convex hull
+of the points $r^{1/m}(\theta,1)\in\R^{d+1}$. Given the smallest radius $r_{\min}$, which has the $\mathrm{Exp}(1)$
+law, a nucleus with $r^{1/m}>r_{\min}^{1/m}(1+\varrho_1)/(1-\varrho_1)$ is never the closest at a point with
+$|k|\le\varrho_1$, so the truncation to such radii is exact in that ball. All vertices within hyperbolic distance $r_0$
+of $o$ are recorded, with their separation, the directions of their nuclei and the lengths of their edges. An edge whose
+other end lies outside $|k|\le\varrho_1=\tanh r_1$ is longer than $r_1-r_0$, which exceeds every threshold used. By
+invariance, averages over the recorded vertices estimate Palm expectations; standard errors treat each realization as
+one unit. For each vertex the formula~\eqref{eq:survival} is evaluated at its own directions $U$ by quadrature on the
+sphere. Table~\ref{tab:sim} pools two independent runs for each dimension, with $(r_0,r_1)=(2,4.5)$ for $d=2$ and
+$(0.8,2)$ for $d=3$.
+
+\begin{table}[ht]
+\centering\small
+\caption{Simulation of $\cV_d$ against the theorems (two pooled runs per dimension). Columns: empirical value $\pm$ one standard error; value from the theorems; product of the one-edge survival functions; sum of the caps without union. In the rows $\Pp^0(L>t)$ the last three columns are averages over the frames $U$ of the recorded vertices of $H(U,t)^{-(d+1)}$, of $\prod_iH(U,t_ie_i)^{-(d+1)}$ and of $(1+\sum_i(H(U,t_ie_i)-1))^{-(d+1)}$, where $t_ie_i$ keeps only the threshold $t_i$.}\label{tab:sim}
+\begin{tabular}{llllll}
+\toprule
+$d$ & quantity & simulation & theorem & product & sum of caps\\
+\midrule
+2 & $I_{2,0}$ & $0.3180\pm0.0027$ & $0.3183$ & & \\
+ & $\E^0R$ & $2.9916\pm0.0206$ & $3.0000$ & & \\
+ & $\Pp^0(R\le3)$ & $0.5782\pm0.0050$ & $0.5768$ & & \\
+ & $\Pp^0(R\le4)$ & $0.7636\pm0.0045$ & $0.7619$ & & \\
+ & $\E^0c_0$ & $0.4443\pm0.0002$ & $0.4444$ & & \\
+ & $\E^0\min(L_I,2.5)$ & $1.2032\pm0.0023$ & $1.2038$ & & \\
+ & $\Pp^0(L>t)$, $t=(0.5,0.5,0.5)$ & $0.4055\pm0.0030$ & $0.4058$ & $0.3851$ & $0.4058$\\
+ & $\Pp^0(L>t)$, $t=(1,1,1)$ & $0.1160\pm0.0018$ & $0.1172$ & $0.0843$ & $0.1172$\\
+ & $\Pp^0(L>t)$, $t=(1,0,0)$ & $0.5284\pm0.0026$ & $0.5319$ & $0.5319$ & $0.5319$\\
+ & $\Pp^0(L>t)$, $t=(2,0,0)$ & $0.2224\pm0.0021$ & $0.2217$ & $0.2217$ & $0.2217$\\
+ & $\Pp^0(L>t)$, $t=(0.3,1.5,0)$ & $0.2891\pm0.0023$ & $0.2863$ & $0.2778$ & $0.2863$\\
+ & $\Pp^0(L>t)$, $t=(2.5,2.5,2.5)$ & $0.0015\pm0.0002$ & $0.0012$ & $0.0000$ & $0.0012$\\
+\midrule
+3 & $I_{3,0}$ & $1.4192\pm0.0362$ & $1.4362$ & & \\
+ & $\E^0R$ & $3.9351\pm0.0613$ & $4.0000$ & & \\
+ & $\Pp^0(R\le4)$ & $0.5782\pm0.0126$ & $0.5665$ & & \\
+ & $\E^0c_0$ & $0.2506\pm0.0008$ & $0.2500$ & & \\
+ & $\E^0\min(L_I,1.2)$ & $0.5381\pm0.0034$ & $0.5354$ & & \\
+ & $\Pp^0(L>t)$, $t=(0.2,0.2,0.2,0.2)$ & $0.3897\pm0.0069$ & $0.3892$ & $0.2998$ & $0.3301$\\
+ & $\Pp^0(L>t)$, $t=(0.4,0.4,0.4,0.4)$ & $0.1315\pm0.0042$ & $0.1292$ & $0.0652$ & $0.0992$\\
+ & $\Pp^0(L>t)$, $t=(0.7,0.7,0.7,0.7)$ & $0.0204\pm0.0015$ & $0.0190$ & $0.0032$ & $0.0138$\\
+ & $\Pp^0(L>t)$, $t=(0.5,0,0,0)$ & $0.4633\pm0.0060$ & $0.4632$ & $0.4632$ & $0.4632$\\
+ & $\Pp^0(L>t)$, $t=(1,0,0,0)$ & $0.1767\pm0.0040$ & $0.1767$ & $0.1767$ & $0.1767$\\
+ & $\Pp^0(L>t)$, $t=(0.6,0.6,0,0)$ & $0.1652\pm0.0044$ & $0.1617$ & $0.1354$ & $0.1533$\\
+ & $\Pp^0(L>t)$, $t=(1,1,1,1)$ & $0.0023\pm0.0005$ & $0.0022$ & $0.0001$ & $0.0016$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All entries agree with the theorems within two standard errors. In the plane the Gamma law of $R$, the vertex
+intensity $1/\pi$, the mean facet support $4/9$ and the joint survival function are matched. In dimension three the mean
+facet support $1/4=1-2\E q_0$ and the survival function~\eqref{eq:survival} are matched. It also distinguishes~\eqref{eq:survival}
+from two alternatives: the product of the one-edge survival functions, and the formula obtained by adding the caps
+without taking their union. In the plane the second alternative coincides with~\eqref{eq:survival}, since the caps are
+disjoint; in dimension three it does not.
+
+\section*{Code and data availability}
+The paper uses no data. The scripts that recompute every number in Section~\ref{sec:num} are in the repository
+\begin{center}
+\url{https://github.com/yspennstate/ipvt-typical-vertex-neighbours}
+\end{center}
+with a README and their recorded outputs. The script \texttt{analytic.py} checks the closed forms, the Jacobians, the
+laws of the facet supports, the $\mathrm{Beta}(3,5)$ moments and the mean edge lengths. The script \texttt{sim.py}
+simulates the tessellation and compares it with the theorems. They need Python~3 with numpy, scipy, sympy and mpmath,
+and each run uses one core for under five minutes.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI agents,
+Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside the Brain
+framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs, failed attempts and
+methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain
+and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{MathBrainRepo} and the
+Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work is part of a broader research project on the use of AI systems in mathematics. On 18 November 2026 a Codex
+agent (OpenAI), working on a list of open problems, proposed Theorem~\ref{thm:main} and its proof. The same proposal
+contained Theorems~\ref{thm:plane} and~\ref{thm:space}, the relation between $L_i$, $q_i$ and $v_i$, the planar
+computation of the mean edge length by reversal, and the example of the regular tetrahedron in
+Proposition~\ref{prop:dependent}. Claude Opus~5.5 agents (Anthropic) checked it independently, step by step, including a
+stationary simulation of the tessellation. In December 2026 Claude agents (Claude Opus~5.5, Anthropic), working in Claude
+Code, wrote the proofs out, including Lemmas~\ref{lem:invariance}, \ref{lem:jacobian} and~\ref{lem:sphericalBP}. They
+extended the law of the facet supports to all dimensions and wrote the mean edge length as a one-dimensional integral
+(Proposition~\ref{prop:c} and Theorem~\ref{thm:mean}), and wrote the paper and its scripts. The ideal Poisson--Voronoi
+tessellation, its description through the corona, its normality, the invariance of the corona process, the Palm
+framework, the $\mathrm{Gamma}(d+1)$ law of the separation of a typical vertex, the face intensities, the mean edge
+lengths $4/3$ and $7/12$ and the question answered here are due to D'Achille, Curien, Enriquez, Lyons and
+\"Unel~\cite[Theorems~1.1, 1.2, 3.2 and~4.7, Propositions~3.7 and~4.4, Lemma~3.10, Section~4.1, Table~1 and
+Question~7.3]{DCELU}. The hyperbolic Blaschke--Petkantschin formula, the face volume densities, among them the vertex
+intensity~\eqref{eq:intensity}, and the mean typical face volumes in all dimensions, among them the mean edge length,
+are due to D'Achille and Th\"ale~\cite[Proposition~4.1, (4.5), Corollaries~2.1 and~2.4]{DT}. The case $k=0$ of that
+formula is due to Chapron~\cite[Proposition~2.1.1]{ChT}; see also~\cite[Proposition~1.1]{Ch} and the work of Calka,
+Chapron and Enriquez~\cite{CCE}. The author chose the line of problems and directed the work, and is responsible for
+every mathematical claim in the paper, for any remaining error, and for decisions concerning its dissemination.
+
+\appendix
+\section{Table of symbols}\label{app:symbols}
+
+\begin{longtable}{p{0.24\linewidth}p{0.68\linewidth}}
+\toprule
+$d$, $m$ & dimension of the hyperbolic space, $d\ge2$; $m=d-1$\\
+$\HH^d$, $o$, $\ip\cdot\cdot$ & hyperboloid model; origin $(1,0)$; Minkowski form $-a_0b_0+a'\cdot b'$\\
+$x=(x_0,x')$, $k$ & point of $\HH^d$; Klein coordinate $x'/x_0$\\
+$G$, $O(d)$ & isometries of $\HH^d$ (linear maps preserving $\ip\cdot\cdot$ and $\HH^d$); stabilizer of $o$\\
+$T_x$, $S_x$, $\sigma_x$ & tangent space at $x$; its unit sphere; uniform probability on $S_x$\\
+$\exp_x(tw)$, $\gamma$ & geodesic $\cosh t\,x+\sinh t\,w$; the ray along an edge from $o$\\
+$\vol$, $B_y$ & volume measure of $\HH^d$; boost with $B_yo=(\sqrt{1+|y|^2},y)$\\
+$\Sph^{k}$, $\omega_k$, $A$, $A_n$ & unit sphere; its area; area measure of $\Sph^{d-1}$; area measure of $S(n^\perp)$\\
+$\sigma$ & uniform probability on $\Sph^{d-1}$\\
+$C_+$, $\xi$, $\nu$ & future light cone; null vector of a corona point~\eqref{eq:xi}; image of $\sigma\otimes\Leb$, \eqref{eq:nu}\\
+$(\theta,r)$, $\delta$, $c_d$ & corona point (angle, radius) as in~\cite{DCELU}; delay; constant with $r=\frac{c_d}{d-1}e^{(d-1)\delta}$\\
+$N$, $N'$, $N_{>r}$ & Poisson process of ideal nuclei; nuclei other than the $d+1$ at $o$; restriction to radii $>r$\\
+$\sep(x,(\theta,r))$ & separation $r(x_0-x'\cdot\theta)^m$, \eqref{eq:sep}\\
+$K(z,\theta)$, $\lambda_g(\theta)$ & Poisson kernel of the ball model; time coordinate of $g(1,\theta)$ (Corollary~\ref{cor:action})\\
+$\cV_d$, $V$ & ideal Poisson--Voronoi tessellation; its vertex set\\
+$\Pp^0$, $\E^0$, $\E^e$ & Palm distribution and expectation at a typical vertex~\eqref{eq:palm}; Palm expectation of the typical edge\\
+$G^x$, $\kappa_x$ & isometries mapping $o$ to $x$; their Haar probability\\
+$I_{d,0}$, $I_{d,1}$, $\tilde I_{d,1}$ & vertex intensity; edge intensity; length intensity of the edges\\
+$R$, $U=(u_0,\dots,u_d)$ & common separation of the nuclei at $o$; their angles, in uniformly random order\\
+$D(U)$, $Z_d$ & $|\det[(1,u_i^{\mathsf T})]|$; its mean under $\sigma^{\otimes(d+1)}$, \eqref{eq:D}, \eqref{eq:Zd}\\
+$n_i$, $c_i$ & outer unit normal and support of the facet opposite $u_i$, \eqref{eq:nc}\\
+$h_i$, $H(U,t)$ & ratio and sphere integral of~\eqref{eq:H}\\
+$L_i$, $t_i$, $I$ & length of the edge $i$ at $o$; thresholds; uniform index in $\{0,\dots,d\}$\\
+$\tau(\theta,r)$, $Q(t)$, $Q_i$ & arrival time on a ray~\eqref{eq:tau}; regions of competitors\\
+$c_{x\to y}$ & support at $x$ of the facet shared by the edge from $x$ to $y$\\
+$\alpha_i$, $A(t,\alpha)$, $f$ & half-gaps in the plane; the function in~\eqref{eq:plane}; density~\eqref{eq:halfgap}\\
+$q_i$, $v_i$ & $(1-c_i)/2$; the same quantity at the other end of the edge (Theorem~\ref{thm:space})\\
+$\rho_d$, $g_d$, $p_d$ & density of $n\cdot\theta$; $\int_{-1}^c(c-a)\rho_d(a)\,da$; density of $c_i$, \eqref{eq:pd}\\
+$\Omega$, $\Lambda$, $\Phi$, $D_x(w)$, $J$ & parameter space, its measure, the map and the factors of Lemma~\ref{lem:jacobian}\\
+$\mathcal T(N)$, $B_x(r)$ & tuples of nuclei defining vertices; nuclei with separation from $x$ less than $r$\\
+$\Psi$, $b$, $v_j$, $y_j$, $\Delta(v)$, $e_j$ & parametrization of Lemma~\ref{lem:sphericalBP} and its ingredients\\
+$\psi$, $B(\cdot,\cdot)$ & digamma function; beta function\\
+$\mathrm{IDV}_d$ & mean volume of the typical ideal Delaunay simplex~\cite[(4.13)]{DCELU}\\
+$A_{d,q}$, $\mathsf J_{d,k}$ & constant of~\cite[(1.1)]{DT}; angle-sum constant of~\cite[(4.12)]{DCELU}\\
+$\hat r$ & circumradius at positive intensity (Remark~\ref{rem:BP})\\
+\bottomrule
+\end{longtable}
+
+\begin{thebibliography}{99}
+\bibitem{CCE} P.~Calka, A.~Chapron and N.~Enriquez, \emph{Poisson--Voronoi tessellation on a Riemannian manifold},
+Int. Math. Res. Not. IMRN \textbf{2021} (2021), no.~7, 5413--5459, \url{https://doi.org/10.1093/imrn/rnz357}.
+\bibitem{Ch} A.~Chapron, \emph{A local Blaschke--Petkantschin formula in a Riemannian manifold}, preprint, 2018,
+\arxiv{1807.07384}.
+\bibitem{ChT} A.~Chapron, \emph{Mosa\"iques de Poisson--Vorono\"i sur une vari\'et\'e riemannienne}, PhD thesis,
+Universit\'e Paris Nanterre, 2018, \url{https://theses.fr/2018PA100098/document}.
+\bibitem{DCELU} M.~D'Achille, N.~Curien, N.~Enriquez, R.~Lyons and M.~\"Unel, \emph{Ideal Poisson--Voronoi tessellations
+on hyperbolic spaces}, Ann. Probab. \textbf{54} (2026), no.~2, 846--891, \url{https://doi.org/10.1214/25-AOP1781};
+\arxiv{2303.16831}. Theorem, proposition, equation, section and table numbers refer to the arXiv version.
+\bibitem{DT} M.~D'Achille and C.~Th\"ale, \emph{Face volume densities of positive-intensity and ideal Poisson--Voronoi
+tessellations in hyperbolic spaces}, preprint, 2026, \arxiv{2606.26049}.
+\bibitem{LP} R.~Lyons and Y.~Peres, \emph{Probability on Trees and Networks}, Cambridge Series in Statistical and
+Probabilistic Mathematics \textbf{42}, Cambridge University Press, New York, 2016,
+\url{https://doi.org/10.1017/9781316672815}.
+\bibitem{Mo} J.~M{\o}ller, \emph{Poisson--Voronoi tessellations}, in \emph{Lectures on Random Voronoi Tessellations},
+Springer, New York, 1994, pp.~83--124, \url{https://doi.org/10.1007/978-1-4612-2652-9_4}.
+\bibitem{Rat} J.~G.~Ratcliffe, \emph{Foundations of Hyperbolic Manifolds}, 3rd ed., Graduate Texts in Mathematics
+\textbf{149}, Springer, Cham, 2019.
+\bibitem{SW} R.~Schneider and W.~Weil, \emph{Stochastic and Integral Geometry}, Probability and its Applications (New York), Springer-Verlag, Berlin, 2008.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\end{document}

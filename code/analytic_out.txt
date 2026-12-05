@@ -1,0 +1,79 @@
+
+1. Lorentz invariance of d^d xi/|xi| on the future null cone (boost along e_1, d = 3)
+   |psi|^2 - (sinh(t) x1 + cosh(t)|xi|)^2 = 0
+   so |psi| = sinh(t) x1 + cosh(t)|xi|, and det D psi - |psi|/|xi| = 0
+
+2. Poisson kernel identity: int (x0 - x'.v)^(-(d-1)) sigma(dv) = 1
+   d=2 dist=0.7: 1.000000000000000
+   d=2 dist=2.0: 1.000000000000001
+   d=3 dist=0.7: 1.000000000000000
+   d=3 dist=2.0: 1.000000000000004
+   d=4 dist=0.7: 0.999999999999973
+   d=4 dist=2.0: 1.000000000007834
+
+3. Jacobian of (x, r, U) -> nuclei: symbolic at o, finite differences elsewhere
+   d=2: det[(1, m r u_i)] - (m r)^d det[(1,u_i)] = 0
+   d=3: det[(1, m r u_i)] - (m r)^d det[(1,u_i)] = 0
+   d=2: max relative deviation of the Jacobian density from (m r)^d D(U) at 6 random points: 1.56e-08
+   d=3: max relative deviation of the Jacobian density from (m r)^d D(U) at 6 random points: 2.07e-09
+
+4. Spherical Jacobian: prod dA(u_j) = b^(d^2-2d-1) Delta(v) dA(n) dc prod dA(v_j)
+   d=3, orthonormal tangent frames: det T = -(c - 1)*(c + 1)*(sin(phi1 - phi2) - sin(phi1 - phi3) + sin(phi2 - phi3))*sin(a)
+   det T^2 - (b^2 Delta(v) sin a)^2 simplifies to: 0
+   d=3: max relative deviation at 4 random points: 4.85e-10
+   d=4: max relative deviation at 4 random points: 9.44e-10
+   d=5: max relative deviation at 4 random points: 4.29e-10
+
+5. Law of c_0, Z_d = E D, vertex intensity
+   d=3: density of q = (1-c)/2: 105*q**2*(q - 1)**4  (Beta(3,5): 105 q^2 (1-q)^4)
+   d=3: Z_3 = 8*pi/35 ; vertex intensity 2^3 Z_3/4 = 16*pi/35 (16 pi/35)
+   d=2: int_0^pi sin a [(pi-a) cos a + sin a] da = 3*pi/4
+   d=2: Z_2 = 3/pi ; vertex intensity Z_2/3 = 1/pi (1/pi)
+   Remark 6.3: with x = (d^2-1)/2, 2 Gamma((d^2+1)/2) / ((d^2-1) Gamma((d^2-1)/2)) = Gamma(x+1)/(x Gamma(x)) = 1
+   d=2: Z_d by (6.1) = 0.954929658551372; closed form = 0.954929658551372; (d-1)^d Z_d IDV_d/(d+1) = 1.0
+   d=3: Z_d by (6.1) = 0.718078320820524; closed form = 0.718078320820524; (d-1)^d Z_d IDV_d/(d+1) = 1.0
+   d=4: Z_d by (6.1) = 0.503087821557441; closed form = 0.503087821557441; (d-1)^d Z_d IDV_d/(d+1) = 1.0
+   d=5: Z_d by (6.1) = 0.340569303647589; closed form = 0.340569303647589; (d-1)^d Z_d IDV_d/(d+1) = 1.0
+   d=6: Z_d by (6.1) = 0.225838764362573; closed form = 0.225838764362573; (d-1)^d Z_d IDV_d/(d+1) = 1.0
+   d=3 Monte Carlo (1000000 tuples): E D = 0.71759 (8 pi/35 = 0.71808); E q^k, k=1,2,3: 0.37486, 0.16655, 0.08324; Beta(3,5): 3/8, 1/6, 1/12
+      10 bins, max |MC - Beta(3,5)| = 7.0e-04
+   d=4 Monte Carlo (400000 tuples): E c_0 = 0.1625, E c_0^2 = 0.0892; density of Proposition 6.2: 0.1628, 0.0893
+
+6. The plane
+   A(t, alpha): closed form vs quadrature of the cap integral, max relative error 1.6e-14
+   d/dw [2 arctan(e^t w)] - 2/(e^-t + e^t w^2) = 0
+   half-gap density integrates to 1.0
+   f(a) - f(pi-a) - (4/3) sin a cos a = 0
+   E L by direct quadrature of P(L > t) = int f(a) (1 + A(t,a))^-3 da: 1.3333333333333  (4/3 = 1.3333333333333)
+   int_0^pi sin a cos a log cot(a/2) da = 1.0;  2 int f g = 1.3333333333333333333
+
+7. Three dimensions
+   (1/2) int_c^1 {[(1-cz)/(1-az)]^2 - 1} da - z(1-c)^2/(2(1-z)) = 0
+   with z = tanh t, q = (1-c)/2:  z(1-c)^2/(2(1-z)) - q^2(e^{2t}-1) = 0
+   v = (1-c')/2 with c' = (z-c)/(1-cz):  v - (1-q)/(1+q(e^{2L}-1)) = 0
+   ((1-q)/q) * ((1-v)/v) - e^{2L} = 0  (so 2L = log((1-q)/q) + log((1-v)/v))
+   P(v <= y | q) - [y/((1-q)(q+y))]^4 = 0
+   joint density of (q, v): 420*q**3*y**3/(q + y)**5
+   total mass: 1
+   in (S, W) = (q+v, q/(q+v)) the density is -420*S**2*W**3*(W - 1)**3 = 3S^2 * 140 W^3 (1-W)^3
+   E log((1-q)/q) under Beta(3,5) = 7/12 ; psi(5) - psi(3) = 7/12
+   E L by quadrature of P(L > t) = E[1 + q^2(e^(2t)-1)]^-4: 0.5833333333333 (7/12 = 0.5833333333333)
+
+8. Mean typical edge length E L = E log((1+c_0)/(1-c_0)) in every dimension
+   d=2: 1.33333333333333333333333333333; D'Achille-Thale Cor. 2.4: 1.33333333333333333333333333333; difference 0.0
+   d=3: 0.583333333333333333333333333333; D'Achille-Thale Cor. 2.4: 0.583333333333333333333333333333; difference 0.0
+   d=4: 0.352703189066825430461794098158; D'Achille-Thale Cor. 2.4: 0.352703189066825430461794098158; difference 0.0
+   d=5: 0.243939393939393939393939393939; D'Achille-Thale Cor. 2.4: 0.243939393939393939393939393939; difference 2.47e-32
+
+9. Regular simplex: the caps {n_i.v > c_i} and {n_j.v > c_j} overlap for d >= 3
+   d=2: c = 1/d = 0.5000; n_i.w for w = normalised n_i + n_j: 0.5000
+   d=3: c = 1/d = 0.3333; n_i.w for w = normalised n_i + n_j: 0.5774
+   d=4: c = 1/d = 0.2500; n_i.w for w = normalised n_i + n_j: 0.6124
+   d=5: c = 1/d = 0.2000; n_i.w for w = normalised n_i + n_j: 0.6325
+   d=6: c = 1/d = 0.1667; n_i.w for w = normalised n_i + n_j: 0.6455
+   tetrahedron, t=(1/2,1/2,0,0): H-1 = 0.37506 < 2 x single cap 0.38184; P = 0.27971 > product of marginals 0.24714
+
+10. Fibonacci quadrature (20000 nodes, as in sim.py) for one edge in d = 3
+   max |H_quad^-4 - H_exact^-4| over 20 random (n, c, t): 2.9e-06
+
+total time 45 s
