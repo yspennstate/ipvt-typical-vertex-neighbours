@@ -2,6 +2,8 @@
 
 Yitzchak Shmalo, December 2026.
 
+DOI: https://doi.org/10.5281/zenodo.24860545
+
 D'Achille, Curien, Enriquez, Lyons and Ünel (Question 7.3 of their paper on ideal Poisson–Voronoi tessellations)
 asked for the joint distribution of the neighbouring vertices of a typical vertex of the ideal Poisson–Voronoi
 tessellation of hyperbolic space H^d. The paper answers this in every dimension d ≥ 2. By their Proposition 4.4 the
