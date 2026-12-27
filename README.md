@@ -1,5 +1,7 @@
 # The neighbours of a typical vertex of the ideal Poisson–Voronoi tessellation
 
+[Paper (PDF)](main.pdf)
+
 Yitzchak Shmalo, December 2026.
 
 DOI: https://doi.org/10.5281/zenodo.24860545
